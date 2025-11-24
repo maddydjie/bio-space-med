@@ -1,57 +1,77 @@
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Target, Droplet, Waves, TrendingDown, Wind, Repeat } from "lucide-react";
+import { ParticleField } from "@/components/ParticleField";
 
 export default function Physics() {
   return (
-    <div className="min-h-screen pt-24 pb-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
-          <h1 className="font-orbitron font-bold text-4xl md:text-5xl mb-4">
-            <span className="text-gradient-neon">Microgravity Bioprinting</span> Physics
+    <div className="min-h-screen pt-24 pb-20 px-4 relative">
+      <ParticleField />
+      
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="text-center mb-16">
+          <h1 className="font-orbitron font-black text-5xl md:text-7xl mb-6 tracking-tight">
+            <span className="text-gradient-neon drop-shadow-[0_0_30px_rgba(0,255,255,0.6)]">Microgravity Bioprinting</span> Physics
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-xl font-montserrat text-foreground/80 max-w-3xl mx-auto leading-relaxed">
             Understanding the fundamental dimensionless numbers and physical phenomena that make microgravity superior for 3D bioprinting
           </p>
         </div>
 
         {/* Gravity: The Enemy */}
-        <Card className="glass-card p-8 mb-8 border-destructive/30">
-          <h2 className="font-orbitron font-bold text-2xl mb-4 text-destructive">
+        <Card className="backdrop-blur-xl bg-card/70 p-10 md:p-12 mb-12 border-2 border-destructive/50 hover:border-destructive transition-all shadow-2xl shadow-destructive/20">
+          <h2 className="font-orbitron font-black text-3xl md:text-4xl mb-6 text-destructive drop-shadow-[0_0_15px_rgba(239,68,68,0.6)]">
             Gravity is the Enemy: Why Earth Fails
           </h2>
-          <div className="space-y-4 text-muted-foreground">
-            <p>
+          <div className="space-y-4 text-foreground/70 font-inter">
+            <p className="text-lg">
               On Earth, gravitational acceleration (g = 9.8 m/s²) creates fundamental limitations in bioprinting:
             </p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
-              <li><span className="text-foreground font-semibold">Cell Sedimentation:</span> Cells settle to the bottom of bioink suspensions before printing completes</li>
-              <li><span className="text-foreground font-semibold">Structural Collapse:</span> Printed constructs deform under their own weight</li>
-              <li><span className="text-foreground font-semibold">Limited Geometries:</span> Complex overhangs and hollow structures fail due to gravity-driven instabilities</li>
-              <li><span className="text-foreground font-semibold">Poor Vascularization:</span> Cannot maintain open channels for blood vessel networks</li>
-              <li><span className="text-foreground font-semibold">Reduced Viability:</span> Mechanical stress from gravity reduces cell survival rates</li>
+            <ul className="list-none space-y-3 ml-0">
+              <li className="flex items-start gap-3">
+                <span className="text-destructive font-bold text-xl">•</span>
+                <span><span className="text-foreground font-bold font-montserrat">Cell Sedimentation:</span> Cells settle to the bottom of bioink suspensions before printing completes</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-destructive font-bold text-xl">•</span>
+                <span><span className="text-foreground font-bold font-montserrat">Structural Collapse:</span> Printed constructs deform under their own weight</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-destructive font-bold text-xl">•</span>
+                <span><span className="text-foreground font-bold font-montserrat">Limited Geometries:</span> Complex overhangs and hollow structures fail due to gravity-driven instabilities</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-destructive font-bold text-xl">•</span>
+                <span><span className="text-foreground font-bold font-montserrat">Poor Vascularization:</span> Cannot maintain open channels for blood vessel networks</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-destructive font-bold text-xl">•</span>
+                <span><span className="text-foreground font-bold font-montserrat">Reduced Viability:</span> Mechanical stress from gravity reduces cell survival rates</span>
+              </li>
             </ul>
           </div>
         </Card>
 
         {/* Dimensionless Numbers */}
-        <Tabs defaultValue="bond" className="mb-12">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6 glass-card">
-            <TabsTrigger value="bond">Bond Number</TabsTrigger>
-            <TabsTrigger value="capillary">Capillary</TabsTrigger>
-            <TabsTrigger value="weber">Weber</TabsTrigger>
-            <TabsTrigger value="sedimentation">Sedimentation</TabsTrigger>
-            <TabsTrigger value="shear">Shear Rate</TabsTrigger>
-            <TabsTrigger value="reynolds">Reynolds</TabsTrigger>
+        <Tabs defaultValue="bond" className="mb-16">
+          <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6 backdrop-blur-xl bg-card/70 border-2 border-primary/40 p-2 rounded-2xl shadow-xl">
+            <TabsTrigger value="bond" className="font-montserrat font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-primary-foreground data-[state=active]:shadow-lg">Bond Number</TabsTrigger>
+            <TabsTrigger value="capillary" className="font-montserrat font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-primary-foreground">Capillary</TabsTrigger>
+            <TabsTrigger value="weber" className="font-montserrat font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-primary-foreground">Weber</TabsTrigger>
+            <TabsTrigger value="sedimentation" className="font-montserrat font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-primary-foreground">Sedimentation</TabsTrigger>
+            <TabsTrigger value="shear" className="font-montserrat font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-primary-foreground">Shear Rate</TabsTrigger>
+            <TabsTrigger value="reynolds" className="font-montserrat font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-primary-foreground">Reynolds</TabsTrigger>
           </TabsList>
 
           <TabsContent value="bond">
-            <Card className="glass-card p-8 border-primary/30">
-              <div className="flex items-start gap-4 mb-6">
-                <Target className="h-8 w-8 text-primary flex-shrink-0" />
+            <Card className="backdrop-blur-xl bg-card/70 p-10 border-2 border-primary/50 hover:border-primary transition-all shadow-2xl shadow-primary/20 glow-cyan">
+              <div className="flex items-start gap-5 mb-8">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 shadow-xl shadow-primary/30">
+                  <Target className="h-10 w-10 text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.9)]" />
+                </div>
                 <div>
-                  <h3 className="font-orbitron font-bold text-2xl mb-2">Bond Number (Bo)</h3>
-                  <p className="text-muted-foreground">
+                  <h3 className="font-orbitron font-black text-3xl mb-3 text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.6)]">Bond Number (Bo)</h3>
+                  <p className="text-foreground/70 text-lg font-inter">
                     Ratio of gravitational forces to surface tension forces
                   </p>
                 </div>

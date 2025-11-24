@@ -1,16 +1,18 @@
 import { Card } from "@/components/ui/card";
 import { Shield, FileText, AlertTriangle, CheckCircle2, XCircle, Info } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { ParticleField } from "@/components/ParticleField";
 
 export default function Safety() {
   return (
-    <div className="min-h-screen pt-24 pb-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
-          <h1 className="font-orbitron font-bold text-4xl md:text-5xl mb-4">
-            <span className="text-gradient-neon">Safety, Standards</span> & Regulatory
+    <div className="min-h-screen pt-24 pb-20 px-4 relative">
+      <ParticleField />
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="text-center mb-16">
+          <h1 className="font-orbitron font-black text-5xl md:text-7xl mb-6 tracking-tight">
+            <span className="text-gradient-neon drop-shadow-[0_0_30px_rgba(0,255,255,0.6)]">Safety, Standards</span> & Regulatory
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-xl font-montserrat text-foreground/80 max-w-3xl mx-auto">
             Comprehensive compliance framework for space bioprinting research and development
           </p>
         </div>

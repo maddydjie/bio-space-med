@@ -2,18 +2,31 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Rocket, Calculator, Brain, Beaker, Shield, Zap, Target, TrendingUp, Activity, Microscope, Orbit } from "lucide-react";
+import { ParticleField } from "@/components/ParticleField";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      {/* Hero Section with Mars Background */}
+    <div className="min-h-screen relative">
+      <ParticleField />
+      
+      {/* Hero Section with ISS/Mars Background */}
       <section className="relative pt-32 pb-24 px-4 overflow-hidden">
-        {/* Animated Background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-card/80" />
-          <div className="absolute top-20 left-10 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float" />
-          <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-3xl animate-float" style={{ animationDelay: "2s" }} />
-          <div className="absolute top-40 right-1/4 w-72 h-72 bg-nebula/15 rounded-full blur-3xl animate-pulse-slow" />
+        {/* Hero Background Image */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/85 to-background z-10" />
+          <img 
+            src="https://images.unsplash.com/photo-1446776709462-d6b525c57bd3?q=80&w=2070" 
+            alt="Mars surface" 
+            className="w-full h-full object-cover opacity-30"
+          />
+        </div>
+        
+        {/* Animated Background Orbs */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-gradient-to-br from-transparent via-background/50 to-transparent" />
+          <div className="absolute top-20 left-10 w-96 h-96 bg-primary/30 rounded-full blur-[100px] animate-float glow-cyan" />
+          <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-secondary/30 rounded-full blur-[120px] animate-float glow-violet" style={{ animationDelay: "2s" }} />
+          <div className="absolute top-40 right-1/4 w-72 h-72 bg-nebula/20 rounded-full blur-[80px] animate-pulse-slow" />
           
           {/* Orbiting particles */}
           <div className="absolute top-1/3 left-1/3 w-2 h-2 bg-primary rounded-full animate-orbit opacity-60" />
@@ -21,42 +34,42 @@ export default function Home() {
           <div className="absolute top-1/4 right-1/3 w-2 h-2 bg-mission rounded-full animate-orbit opacity-50" style={{ animationDelay: "10s" }} />
         </div>
 
-        <div className="container mx-auto relative z-10">
+        <div className="container mx-auto relative z-20">
           <div className="max-w-5xl mx-auto text-center space-y-10">
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-card border border-primary/30 mb-6 glow-cyan animate-pulse-glow">
-              <Rocket className="h-5 w-5 text-primary animate-pulse" />
-              <span className="text-sm font-semibold tracking-wide">MISSION MEDICINE • MICROGRAVITY BIOPRINTING • SPACE BIOLOGY</span>
+            <div className="inline-flex items-center gap-3 px-8 py-4 rounded-full backdrop-blur-xl bg-primary/10 border-2 border-primary/40 mb-6 shadow-2xl shadow-primary/30 glow-cyan">
+              <Rocket className="h-6 w-6 text-primary drop-shadow-[0_0_10px_rgba(0,255,255,1)]" />
+              <span className="text-sm font-montserrat font-bold tracking-wider text-primary">MISSION MEDICINE • MICROGRAVITY BIOPRINTING • SPACE BIOLOGY</span>
             </div>
 
-            <h1 className="font-orbitron font-bold text-5xl md:text-7xl lg:text-8xl leading-tight animate-fade-in">
-              <span className="text-gradient-neon drop-shadow-[0_0_30px_rgba(0,255,255,0.5)]">Space as a Biological Factory:</span>
+            <h1 className="font-orbitron font-black text-6xl md:text-8xl lg:text-9xl leading-[1.1] animate-fade-in tracking-tight">
+              <span className="text-gradient-neon drop-shadow-[0_0_40px_rgba(0,255,255,0.7)]">Space as a Biological Factory:</span>
               <br />
               <span className="text-foreground drop-shadow-2xl">Microgravity Bioprinting</span>
               <br />
-              <span className="text-gradient-mission drop-shadow-[0_0_30px_rgba(255,119,48,0.5)]">for Human Survival</span>
+              <span className="text-gradient-mission drop-shadow-[0_0_40px_rgba(255,119,48,0.7)]">for Human Survival</span>
             </h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: "0.2s" }}>
               Revolutionizing deep space medical capability through <span className="text-primary font-semibold">microgravity physics</span>, advanced <span className="text-secondary font-semibold">3D bioprinting</span>, and <span className="text-mission font-semibold">AI-driven knowledge</span>
             </p>
 
-            <div className="flex flex-wrap gap-5 justify-center pt-6 animate-fade-in" style={{ animationDelay: "0.4s" }}>
+            <div className="flex flex-wrap gap-6 justify-center pt-8 animate-fade-in" style={{ animationDelay: "0.4s" }}>
               <Link to="/calculator">
-                <Button size="lg" className="gap-2 glow-cyan hover:scale-110 transition-all duration-300 text-base px-8 py-6 shadow-2xl">
-                  <Calculator className="h-6 w-6" />
+                <Button size="lg" className="gap-3 bg-gradient-to-r from-primary via-accent to-primary hover:from-primary/90 hover:via-accent/90 hover:to-primary/90 hover:scale-110 transition-all duration-300 text-lg px-10 py-7 shadow-2xl shadow-primary/50 glow-cyan font-orbitron font-bold">
+                  <Calculator className="h-7 w-7" />
                   Launch Bioprinting Calculator
                 </Button>
               </Link>
               <Link to="/physics">
-                <Button size="lg" variant="secondary" className="gap-2 hover:scale-110 transition-all duration-300 text-base px-8 py-6 shadow-2xl glow-violet">
-                  <Beaker className="h-6 w-6" />
+                <Button size="lg" variant="secondary" className="gap-3 bg-gradient-to-r from-secondary to-nebula hover:from-secondary/90 hover:to-nebula/90 hover:scale-110 transition-all duration-300 text-lg px-10 py-7 shadow-2xl shadow-secondary/50 glow-violet font-montserrat font-bold">
+                  <Beaker className="h-7 w-7" />
                   Explore Microgravity Physics
                 </Button>
               </Link>
               <Link to="/ai-assistant">
-                <Button size="lg" variant="outline" className="gap-2 border-primary/50 hover:bg-primary/10 hover:scale-110 transition-all duration-300 text-base px-8 py-6 glass-card">
-                  <Brain className="h-6 w-6" />
-                  Chat With BioSpaceMed AI
+                <Button size="lg" variant="outline" className="gap-3 border-2 border-primary/60 backdrop-blur-xl bg-primary/5 hover:bg-primary/15 hover:border-primary hover:scale-110 transition-all duration-300 text-lg px-10 py-7 shadow-2xl glow-cyan font-montserrat font-bold">
+                  <Brain className="h-7 w-7 text-primary" />
+                  <span className="text-primary">Chat With BioSpaceMed AI</span>
                 </Button>
               </Link>
             </div>
@@ -65,60 +78,60 @@ export default function Home() {
       </section>
 
       {/* Critical Mission Stats Section */}
-      <section className="py-20 px-4 relative">
+      <section className="py-24 px-4 relative z-10">
         <div className="container mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-orbitron font-bold text-3xl md:text-4xl mb-4">
-              The <span className="text-gradient-neon">Mission Critical</span> Challenge
+          <div className="text-center mb-16">
+            <h2 className="font-orbitron font-black text-5xl md:text-6xl mb-6 tracking-tight">
+              The <span className="text-gradient-neon drop-shadow-[0_0_20px_rgba(0,255,255,0.6)]">Mission Critical</span> Challenge
             </h2>
-            <p className="text-muted-foreground text-lg">Why microgravity bioprinting is essential for deep space survival</p>
+            <p className="text-foreground/80 text-xl font-montserrat">Why microgravity bioprinting is essential for deep space survival</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="glass-card p-8 border-destructive/30 hover:border-destructive/60 transition-all hover:scale-105 hover:shadow-2xl group">
-              <div className="flex flex-col items-center text-center gap-4">
-                <div className="p-4 rounded-2xl bg-destructive/20 glow-violet group-hover:scale-110 transition-transform">
-                  <Target className="h-8 w-8 text-destructive" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="backdrop-blur-xl bg-card/60 p-10 border-2 border-destructive/50 hover:border-destructive transition-all hover:scale-110 hover:shadow-2xl hover:shadow-destructive/30 group">
+              <div className="flex flex-col items-center text-center gap-5">
+                <div className="p-5 rounded-3xl bg-gradient-to-br from-destructive/30 to-destructive/10 shadow-xl shadow-destructive/30 group-hover:scale-110 transition-transform glow-violet">
+                  <Target className="h-10 w-10 text-destructive drop-shadow-[0_0_10px_rgba(239,68,68,0.8)]" />
                 </div>
                 <div>
-                  <h3 className="font-orbitron font-bold text-4xl text-destructive mb-2 drop-shadow-lg">68%</h3>
-                  <p className="text-sm text-muted-foreground font-medium">Mission medical emergency risk during deep space exploration</p>
+                  <h3 className="font-orbitron font-black text-6xl text-destructive mb-3 drop-shadow-[0_0_15px_rgba(239,68,68,0.7)]">68%</h3>
+                  <p className="text-sm text-foreground/70 font-montserrat font-medium">Mission medical emergency risk during deep space exploration</p>
                 </div>
               </div>
             </Card>
 
-            <Card className="glass-card p-8 border-primary/30 hover:border-primary/60 transition-all hover:scale-105 hover:shadow-2xl group">
-              <div className="flex flex-col items-center text-center gap-4">
-                <div className="p-4 rounded-2xl bg-primary/20 glow-cyan group-hover:scale-110 transition-transform">
-                  <Zap className="h-8 w-8 text-primary" />
+            <Card className="backdrop-blur-xl bg-card/60 p-10 border-2 border-primary/50 hover:border-primary transition-all hover:scale-110 hover:shadow-2xl hover:shadow-primary/30 group glow-cyan">
+              <div className="flex flex-col items-center text-center gap-5">
+                <div className="p-5 rounded-3xl bg-gradient-to-br from-primary/30 to-accent/20 shadow-xl shadow-primary/30 group-hover:scale-110 transition-transform">
+                  <Zap className="h-10 w-10 text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.9)]" />
                 </div>
                 <div>
-                  <h3 className="font-orbitron font-bold text-4xl text-primary mb-2 drop-shadow-lg">10⁻⁶g</h3>
-                  <p className="text-sm text-muted-foreground">Microgravity environment on ISS</p>
+                  <h3 className="font-orbitron font-black text-6xl text-primary mb-3 drop-shadow-[0_0_15px_rgba(0,255,255,0.8)]">10⁻⁶g</h3>
+                  <p className="text-sm text-foreground/70 font-montserrat font-medium">Microgravity environment on ISS</p>
                 </div>
               </div>
             </Card>
 
-            <Card className="glass-card p-6 border-primary/20 hover:border-primary/50 transition-all hover:scale-105">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-secondary/20">
-                  <TrendingUp className="h-6 w-6 text-secondary" />
+            <Card className="backdrop-blur-xl bg-card/60 p-10 border-2 border-secondary/50 hover:border-secondary transition-all hover:scale-110 hover:shadow-2xl hover:shadow-secondary/30 group glow-violet">
+              <div className="flex flex-col items-center text-center gap-5">
+                <div className="p-5 rounded-3xl bg-gradient-to-br from-secondary/30 to-nebula/20 shadow-xl shadow-secondary/30 group-hover:scale-110 transition-transform">
+                  <TrendingUp className="h-10 w-10 text-secondary drop-shadow-[0_0_10px_rgba(168,85,247,0.9)]" />
                 </div>
                 <div>
-                  <h3 className="font-orbitron font-bold text-2xl text-secondary mb-1">+35%</h3>
-                  <p className="text-sm text-muted-foreground">Cell viability improvement in μg</p>
+                  <h3 className="font-orbitron font-black text-6xl text-secondary mb-3 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]">+35%</h3>
+                  <p className="text-sm text-foreground/70 font-montserrat font-medium">Cell viability improvement in μg</p>
                 </div>
               </div>
             </Card>
 
-            <Card className="glass-card p-6 border-primary/20 hover:border-primary/50 transition-all hover:scale-105">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-mission/20">
-                  <Rocket className="h-6 w-6 text-mission" />
+            <Card className="backdrop-blur-xl bg-card/60 p-10 border-2 border-mission/50 hover:border-mission transition-all hover:scale-110 hover:shadow-2xl hover:shadow-mission/30 group">
+              <div className="flex flex-col items-center text-center gap-5">
+                <div className="p-5 rounded-3xl bg-gradient-to-br from-mission/30 to-mission/10 shadow-xl shadow-mission/30 group-hover:scale-110 transition-transform">
+                  <Rocket className="h-10 w-10 text-mission drop-shadow-[0_0_10px_rgba(255,138,0,0.9)]" />
                 </div>
                 <div>
-                  <h3 className="font-orbitron font-bold text-2xl text-mission mb-1">Mars</h3>
-                  <p className="text-sm text-muted-foreground">Liver failure in deep space</p>
+                  <h3 className="font-orbitron font-black text-5xl text-mission mb-3 drop-shadow-[0_0_15px_rgba(255,138,0,0.8)]">Mars</h3>
+                  <p className="text-sm text-foreground/70 font-montserrat font-medium">Liver failure in deep space</p>
                 </div>
               </div>
             </Card>
@@ -127,12 +140,13 @@ export default function Home() {
       </section>
 
       {/* The Paradox Section */}
-      <section className="py-20 px-4">
+      <section className="py-24 px-4 relative z-10">
         <div className="container mx-auto max-w-6xl">
-          <Card className="glass-card p-8 md:p-12 border-primary/30 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
+          <Card className="backdrop-blur-xl bg-card/70 p-12 md:p-16 border-2 border-primary/40 hover:border-primary/60 transition-all relative overflow-hidden shadow-2xl shadow-primary/10 glow-cyan">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[120px] glow-cyan" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/15 rounded-full blur-[100px] glow-violet" />
             <div className="relative z-10">
-              <h2 className="font-orbitron font-bold text-3xl md:text-4xl mb-6 text-gradient-neon">
+              <h2 className="font-orbitron font-black text-4xl md:text-5xl mb-8 text-gradient-neon drop-shadow-[0_0_20px_rgba(0,255,255,0.6)] tracking-tight">
                 The Paradox of Microgravity
               </h2>
               <div className="space-y-4 text-lg text-muted-foreground">
