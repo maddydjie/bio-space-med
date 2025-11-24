@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calculator as CalcIcon, Download, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { ParticleField } from "@/components/ParticleField";
 
 interface CalculationResults {
   bondNumber: number;
@@ -179,23 +180,26 @@ This is a research tool - not a clinical device
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
-          <h1 className="font-orbitron font-bold text-4xl md:text-5xl mb-4">
-            <span className="text-gradient-neon">Bioprinting</span> Calculator
+    <div className="min-h-screen pt-24 pb-20 px-4 relative">
+      <ParticleField />
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="text-center mb-16">
+          <h1 className="font-orbitron font-black text-5xl md:text-7xl mb-6 tracking-tight">
+            <span className="text-gradient-neon drop-shadow-[0_0_30px_rgba(0,255,255,0.6)]">Bioprinting</span> Calculator
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-xl font-montserrat text-foreground/80 max-w-3xl mx-auto">
             Interactive protocol generator with dimensionless number calculations, stability analysis, and optimized parameters
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Input Form */}
-          <Card className="glass-card p-8 border-primary/30">
-            <div className="flex items-center gap-3 mb-6">
-              <CalcIcon className="h-8 w-8 text-primary" />
-              <h2 className="font-orbitron font-bold text-2xl">Input Parameters</h2>
+          <Card className="backdrop-blur-xl bg-card/70 p-10 border-2 border-primary/50 hover:border-primary transition-all shadow-2xl shadow-primary/20 glow-cyan">
+            <div className="flex items-center gap-4 mb-8">
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 shadow-xl shadow-primary/30">
+                <CalcIcon className="h-10 w-10 text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.9)]" />
+              </div>
+              <h2 className="font-orbitron font-black text-3xl text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.6)]">Input Parameters</h2>
             </div>
 
             <div className="space-y-6">
