@@ -1,12 +1,10 @@
 import { Card } from "@/components/ui/card";
 import { Shield, FileText, AlertTriangle, CheckCircle2, XCircle, Info } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { ParticleField } from "@/components/ParticleField";
 
 export default function Safety() {
   return (
     <div className="min-h-screen pt-24 pb-20 px-4 relative">
-      <ParticleField />
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="text-center mb-16">
           <h1 className="font-orbitron font-black text-5xl md:text-7xl mb-6 tracking-tight">

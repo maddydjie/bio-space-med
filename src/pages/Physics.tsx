@@ -1,12 +1,10 @@
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Target, Droplet, Waves, TrendingDown, Wind, Repeat } from "lucide-react";
-import { ParticleField } from "@/components/ParticleField";
 
 export default function Physics() {
   return (
     <div className="min-h-screen pt-24 pb-20 px-4 relative">
-      <ParticleField />
       
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="text-center mb-16">
