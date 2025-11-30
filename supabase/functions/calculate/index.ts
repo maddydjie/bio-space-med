@@ -1,0 +1,136 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    const { 
+      tissueType, 
+      viscosity, 
+      printSize, 
+      nozzleDiameter, 
+      temperature, 
+      gravity 
+    } = await req.json();
+
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
+    );
+
+    // Convert inputs
+    const mu = parseFloat(viscosity);
+    const L = parseFloat(printSize) / 1000;
+    const d = parseFloat(nozzleDiameter) / 1000000;
+    const r = d / 2;
+    const g = parseFloat(gravity);
+
+    // Constants
+    const rho = 1050;
+    const sigma = 0.05;
+    const deltaRho = 50;
+    const cellRadius = 10e-6;
+
+    // Calculate print speed
+    const v = g < 0.01 ? 0.001 : 0.005;
+
+    // Dimensionless numbers
+    const Bo = (rho * g * L * L) / sigma;
+    const Ca = (mu * v) / sigma;
+    const We = (rho * v * v * L) / sigma;
+    const vs = (2 * cellRadius * cellRadius * deltaRho * g) / (9 * mu);
+    const Q = Math.PI * r * r * v;
+    const gamma = (4 * Q) / (Math.PI * Math.pow(r, 3));
+    const Re = (rho * v * d) / mu;
+
+    // Flow stability
+    let stability = "Unknown";
+    if (Bo < 0.1 && Ca < 0.1 && Re < 2300) {
+      stability = "Excellent - Surface tension dominated, laminar flow";
+    } else if (Bo < 1 && Ca < 1 && Re < 2300) {
+      stability = "Good - Stable with moderate control required";
+    } else if (Bo < 10 && Re < 2300) {
+      stability = "Fair - Requires careful monitoring";
+    } else {
+      stability = "Poor - Not recommended for precision bioprinting";
+    }
+
+    // Cell viability
+    let viability = 100;
+    if (gamma > 5000) {
+      viability = 75 - (gamma - 5000) / 100;
+    } else if (gamma > 1000) {
+      viability = 95 - (gamma - 1000) / 200;
+    }
+    viability = Math.max(70, Math.min(100, viability));
+
+    // Regime
+    let regime = "";
+    if (g < 0.0001) {
+      regime = "Microgravity (ISS-like)";
+    } else if (g < 0.01) {
+      regime = "Reduced Gravity";
+    } else {
+      regime = "Earth Gravity (1g)";
+    }
+
+    // Pressure
+    const L_nozzle = 0.01;
+    const pressure = (8 * mu * Q * L_nozzle) / (Math.PI * Math.pow(r, 4)) / 1000;
+
+    const results = {
+      bondNumber: Bo,
+      capillaryNumber: Ca,
+      weberNumber: We,
+      printSpeed: v * 1000,
+      extrusionPressure: pressure,
+      cellViability: viability,
+      flowRegime: regime,
+      stability: stability
+    };
+
+    // Save to database
+    const { data: savedCalc, error: saveError } = await supabase
+      .from("calculations")
+      .insert({
+        tissue_type: tissueType,
+        viscosity: parseFloat(viscosity),
+        print_size: parseFloat(printSize),
+        nozzle_diameter: parseFloat(nozzleDiameter),
+        temperature: parseFloat(temperature),
+        microgravity: parseFloat(gravity),
+        bond_number: Bo,
+        capillary_number: Ca,
+        weber_number: We,
+        print_speed: v * 1000,
+        extrusion_pressure: pressure,
+        cell_viability: viability,
+        flow_regime: regime
+      })
+      .select()
+      .single();
+
+    if (saveError) {
+      console.error("Error saving calculation:", saveError);
+    }
+
+    return new Response(
+      JSON.stringify({ ...results, calculationId: savedCalc?.id }),
+      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  } catch (error) {
+    console.error("Calculate error:", error);
+    return new Response(
+      JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error" }),
+      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  }
+});
