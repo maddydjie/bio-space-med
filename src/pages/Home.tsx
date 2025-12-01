@@ -14,10 +14,90 @@ export default function Home() {
   const y4 = useTransform(scrollY, [0, 1000], [0, 80]);
   const y5 = useTransform(scrollY, [0, 1000], [0, -120]);
 
+  // Constellation line opacity based on scroll
+  const lineOpacity = useTransform(scrollY, [0, 300, 600], [0.3, 0.6, 0.2]);
+  const dashOffset = useTransform(scrollY, [0, 1000], [0, 100]);
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 relative overflow-hidden">
+        {/* Constellation Lines */}
+        <motion.svg
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          style={{ opacity: lineOpacity }}
+        >
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          
+          {/* Line from icon 1 to icon 2 */}
+          <motion.line
+            x1="10%" y1="20%"
+            x2="85%" y2="40%"
+            stroke="hsl(var(--primary))"
+            strokeWidth="1"
+            strokeOpacity="0.3"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          {/* Line from icon 2 to icon 4 */}
+          <motion.line
+            x1="85%" y1="40%"
+            x2="92%" y2="50%"
+            stroke="hsl(var(--secondary))"
+            strokeWidth="1"
+            strokeOpacity="0.3"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          {/* Line from icon 3 to icon 5 */}
+          <motion.line
+            x1="20%" y1="80%"
+            x2="75%" y2="68%"
+            stroke="hsl(var(--accent))"
+            strokeWidth="1"
+            strokeOpacity="0.3"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          {/* Line from icon 1 to icon 3 */}
+          <motion.line
+            x1="10%" y1="20%"
+            x2="20%" y2="80%"
+            stroke="hsl(var(--primary))"
+            strokeWidth="1"
+            strokeOpacity="0.2"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          {/* Line from icon 4 to icon 5 */}
+          <motion.line
+            x1="92%" y1="50%"
+            x2="75%" y2="68%"
+            stroke="hsl(var(--mission))"
+            strokeWidth="1"
+            strokeOpacity="0.3"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+        </motion.svg>
+
         {/* Floating Space Elements */}
         <motion.div
           className="absolute top-20 left-[10%] text-primary/30"
