@@ -1,14 +1,91 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Calculator, Brain, Beaker, Shield, Zap } from "lucide-react";
+import { Calculator, Brain, Beaker, Shield, Zap, Orbit, Satellite } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4">
-        <div className="container mx-auto max-w-6xl">
+      <section className="pt-32 pb-20 px-4 relative overflow-hidden">
+        {/* Floating Space Elements */}
+        <motion.div
+          className="absolute top-20 left-[10%] text-primary/30"
+          animate={{
+            y: [0, -20, 0],
+            rotate: [0, 360],
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Orbit className="h-16 w-16" />
+        </motion.div>
+
+        <motion.div
+          className="absolute top-40 right-[15%] text-secondary/30"
+          animate={{
+            y: [0, 30, 0],
+            x: [0, -10, 0],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Satellite className="h-12 w-12" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-20 left-[20%] text-accent/20"
+          animate={{
+            y: [0, -25, 0],
+            rotate: [0, -360],
+          }}
+          transition={{
+            duration: 18,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Orbit className="h-20 w-20" />
+        </motion.div>
+
+        <motion.div
+          className="absolute top-1/2 right-[8%] text-mission/25"
+          animate={{
+            y: [0, 20, 0],
+            x: [0, 15, 0],
+          }}
+          transition={{
+            duration: 14,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Satellite className="h-14 w-14" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-32 right-[25%] text-nebula/20"
+          animate={{
+            y: [0, -15, 0],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Orbit className="h-10 w-10" />
+        </motion.div>
+
+        <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center space-y-8 animate-fade-in">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
               <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
