@@ -2,9 +2,18 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Calculator, Brain, Beaker, Shield, Zap, Orbit, Satellite } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function Home() {
+  const { scrollY } = useScroll();
+  
+  // Create parallax transforms with different speeds
+  const y1 = useTransform(scrollY, [0, 1000], [0, -150]);
+  const y2 = useTransform(scrollY, [0, 1000], [0, 100]);
+  const y3 = useTransform(scrollY, [0, 1000], [0, -200]);
+  const y4 = useTransform(scrollY, [0, 1000], [0, 80]);
+  const y5 = useTransform(scrollY, [0, 1000], [0, -120]);
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -12,6 +21,7 @@ export default function Home() {
         {/* Floating Space Elements */}
         <motion.div
           className="absolute top-20 left-[10%] text-primary/30"
+          style={{ y: y1 }}
           animate={{
             y: [0, -20, 0],
             rotate: [0, 360],
@@ -27,6 +37,7 @@ export default function Home() {
 
         <motion.div
           className="absolute top-40 right-[15%] text-secondary/30"
+          style={{ y: y2 }}
           animate={{
             y: [0, 30, 0],
             x: [0, -10, 0],
@@ -42,6 +53,7 @@ export default function Home() {
 
         <motion.div
           className="absolute bottom-20 left-[20%] text-accent/20"
+          style={{ y: y3 }}
           animate={{
             y: [0, -25, 0],
             rotate: [0, -360],
@@ -57,6 +69,7 @@ export default function Home() {
 
         <motion.div
           className="absolute top-1/2 right-[8%] text-mission/25"
+          style={{ y: y4 }}
           animate={{
             y: [0, 20, 0],
             x: [0, 15, 0],
@@ -72,6 +85,7 @@ export default function Home() {
 
         <motion.div
           className="absolute bottom-32 right-[25%] text-nebula/20"
+          style={{ y: y5 }}
           animate={{
             y: [0, -15, 0],
             scale: [1, 1.1, 1],
