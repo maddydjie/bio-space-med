@@ -1,18 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Calculator, Brain, Beaker, Shield, Zap, Orbit, Satellite } from "lucide-react";
+import { Calculator, Brain, Beaker, Shield, Zap } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function Home() {
   const { scrollY } = useScroll();
-  
-  // Create parallax transforms with different speeds
-  const y1 = useTransform(scrollY, [0, 1000], [0, -150]);
-  const y2 = useTransform(scrollY, [0, 1000], [0, 100]);
-  const y3 = useTransform(scrollY, [0, 1000], [0, -200]);
-  const y4 = useTransform(scrollY, [0, 1000], [0, 80]);
-  const y5 = useTransform(scrollY, [0, 1000], [0, -120]);
 
   // Constellation line opacity based on scroll
   const lineOpacity = useTransform(scrollY, [0, 300, 600], [0.3, 0.6, 0.2]);
@@ -37,46 +30,10 @@ export default function Home() {
             </filter>
           </defs>
           
-          {/* Line from icon 1 to icon 2 */}
+          {/* Constellation network */}
           <motion.line
-            x1="10%" y1="20%"
-            x2="85%" y2="40%"
-            stroke="hsl(var(--primary))"
-            strokeWidth="1"
-            strokeOpacity="0.3"
-            strokeDasharray="5,5"
-            style={{ strokeDashoffset: dashOffset }}
-            filter="url(#glow)"
-          />
-          
-          {/* Line from icon 2 to icon 4 */}
-          <motion.line
-            x1="85%" y1="40%"
-            x2="92%" y2="50%"
-            stroke="hsl(var(--secondary))"
-            strokeWidth="1"
-            strokeOpacity="0.3"
-            strokeDasharray="5,5"
-            style={{ strokeDashoffset: dashOffset }}
-            filter="url(#glow)"
-          />
-          
-          {/* Line from icon 3 to icon 5 */}
-          <motion.line
-            x1="20%" y1="80%"
-            x2="75%" y2="68%"
-            stroke="hsl(var(--accent))"
-            strokeWidth="1"
-            strokeOpacity="0.3"
-            strokeDasharray="5,5"
-            style={{ strokeDashoffset: dashOffset }}
-            filter="url(#glow)"
-          />
-          
-          {/* Line from icon 1 to icon 3 */}
-          <motion.line
-            x1="10%" y1="20%"
-            x2="20%" y2="80%"
+            x1="15%" y1="25%"
+            x2="85%" y2="35%"
             stroke="hsl(var(--primary))"
             strokeWidth="1"
             strokeOpacity="0.2"
@@ -85,99 +42,39 @@ export default function Home() {
             filter="url(#glow)"
           />
           
-          {/* Line from icon 4 to icon 5 */}
           <motion.line
-            x1="92%" y1="50%"
-            x2="75%" y2="68%"
-            stroke="hsl(var(--mission))"
+            x1="85%" y1="35%"
+            x2="70%" y2="70%"
+            stroke="hsl(var(--secondary))"
             strokeWidth="1"
-            strokeOpacity="0.3"
+            strokeOpacity="0.2"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          <motion.line
+            x1="30%" y1="60%"
+            x2="70%" y2="70%"
+            stroke="hsl(var(--accent))"
+            strokeWidth="1"
+            strokeOpacity="0.2"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          <motion.line
+            x1="15%" y1="25%"
+            x2="30%" y2="60%"
+            stroke="hsl(var(--primary))"
+            strokeWidth="1"
+            strokeOpacity="0.15"
             strokeDasharray="5,5"
             style={{ strokeDashoffset: dashOffset }}
             filter="url(#glow)"
           />
         </motion.svg>
-
-        {/* Floating Space Elements */}
-        <motion.div
-          className="absolute top-20 left-[10%] text-primary/30"
-          style={{ y: y1 }}
-          animate={{
-            y: [0, -20, 0],
-            rotate: [0, 360],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <Orbit className="h-16 w-16" />
-        </motion.div>
-
-        <motion.div
-          className="absolute top-40 right-[15%] text-secondary/30"
-          style={{ y: y2 }}
-          animate={{
-            y: [0, 30, 0],
-            x: [0, -10, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <Satellite className="h-12 w-12" />
-        </motion.div>
-
-        <motion.div
-          className="absolute bottom-20 left-[20%] text-accent/20"
-          style={{ y: y3 }}
-          animate={{
-            y: [0, -25, 0],
-            rotate: [0, -360],
-          }}
-          transition={{
-            duration: 18,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <Orbit className="h-20 w-20" />
-        </motion.div>
-
-        <motion.div
-          className="absolute top-1/2 right-[8%] text-mission/25"
-          style={{ y: y4 }}
-          animate={{
-            y: [0, 20, 0],
-            x: [0, 15, 0],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <Satellite className="h-14 w-14" />
-        </motion.div>
-
-        <motion.div
-          className="absolute bottom-32 right-[25%] text-nebula/20"
-          style={{ y: y5 }}
-          animate={{
-            y: [0, -15, 0],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <Orbit className="h-10 w-10" />
-        </motion.div>
 
         {/* Shooting Stars */}
         {[...Array(5)].map((_, i) => (
