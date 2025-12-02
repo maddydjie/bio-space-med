@@ -179,6 +179,56 @@ export default function Home() {
           <Orbit className="h-10 w-10" />
         </motion.div>
 
+        {/* Shooting Stars */}
+        {[...Array(5)].map((_, i) => (
+          <motion.div
+            key={`shooting-star-${i}`}
+            className="absolute pointer-events-none"
+            initial={{
+              top: `${Math.random() * 40}%`,
+              left: i % 2 === 0 ? "-5%" : "105%",
+              opacity: 0,
+            }}
+            animate={{
+              top: `${Math.random() * 60 + 40}%`,
+              left: i % 2 === 0 ? "105%" : "-5%",
+              opacity: [0, 1, 1, 0],
+            }}
+            transition={{
+              duration: 1.5 + Math.random() * 0.5,
+              delay: i * 8 + Math.random() * 3,
+              repeat: Infinity,
+              repeatDelay: 35 + Math.random() * 10,
+              ease: "easeInOut",
+            }}
+          >
+            <div className="relative">
+              {/* Star head */}
+              <div className="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_10px_2px_hsl(var(--primary))]" />
+              {/* Trail */}
+              <motion.div
+                className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-primary/80 via-primary/40 to-transparent"
+                style={{
+                  width: "60px",
+                  right: i % 2 === 0 ? "100%" : "auto",
+                  left: i % 2 === 0 ? "auto" : "100%",
+                  transformOrigin: i % 2 === 0 ? "right" : "left",
+                }}
+                animate={{
+                  scaleX: [0, 1, 1, 0],
+                }}
+                transition={{
+                  duration: 1.5 + Math.random() * 0.5,
+                  delay: i * 8 + Math.random() * 3,
+                  repeat: Infinity,
+                  repeatDelay: 35 + Math.random() * 10,
+                  ease: "easeInOut",
+                }}
+              />
+            </div>
+          </motion.div>
+        ))}
+
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center space-y-8 animate-fade-in">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
