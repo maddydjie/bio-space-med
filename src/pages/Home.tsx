@@ -15,6 +15,13 @@ export default function Home() {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 relative overflow-hidden">
+        {/* Cosmic Glow Orbs */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] animate-pulse-glow" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1s' }} />
+          <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-accent/8 rounded-full blur-[100px]" />
+        </div>
+        
         {/* Constellation Lines */}
         <motion.svg
           className="absolute inset-0 w-full h-full pointer-events-none"
@@ -168,19 +175,19 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 px-4">
+      <section className="py-16 px-4 relative">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="p-8 text-center border-muted hover:shadow-lg transition-shadow">
-              <div className="text-4xl font-semibold text-primary mb-2">68%</div>
+            <Card className="p-8 text-center card-elevated group">
+              <div className="text-5xl font-semibold text-gradient mb-3">68%</div>
               <div className="text-sm text-muted-foreground">Mission medical emergency risk</div>
             </Card>
-            <Card className="p-8 text-center border-muted hover:shadow-lg transition-shadow">
-              <div className="text-4xl font-semibold text-secondary mb-2">10⁻⁶g</div>
+            <Card className="p-8 text-center card-elevated group">
+              <div className="text-5xl font-semibold text-gradient-nebula mb-3">10⁻⁶g</div>
               <div className="text-sm text-muted-foreground">Microgravity on ISS</div>
             </Card>
-            <Card className="p-8 text-center border-muted hover:shadow-lg transition-shadow">
-              <div className="text-4xl font-semibold text-accent mb-2">+35%</div>
+            <Card className="p-8 text-center card-elevated group">
+              <div className="text-5xl font-semibold text-gradient mb-3">+35%</div>
               <div className="text-sm text-muted-foreground">Cell viability improvement</div>
             </Card>
           </div>
@@ -188,9 +195,11 @@ export default function Home() {
       </section>
 
       {/* The Paradox */}
-      <section className="py-16 px-4">
+      <section className="py-16 px-4 relative">
         <div className="container mx-auto max-w-4xl">
-          <Card className="p-12 border-muted shadow-lg">
+          <Card className="p-12 card-glow relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-[80px] -z-10" />
             <h2 className="text-3xl font-semibold mb-6">The Paradox of Microgravity</h2>
             <div className="space-y-4 text-muted-foreground">
               <p>
@@ -220,9 +229,10 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Link to="/physics">
-              <Card className="p-6 border-muted hover:shadow-lg transition-all h-full">
-                <Beaker className="h-10 w-10 text-primary mb-4" />
+            <Link to="/physics" className="group">
+              <Card className="p-6 card-elevated h-full relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[60px] -z-10" />
+                <Beaker className="h-10 w-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
                 <h3 className="font-semibold text-lg mb-2">Microgravity Physics</h3>
                 <p className="text-sm text-muted-foreground">
                   Bond, Capillary, Weber numbers. Earth vs Space comparisons.
@@ -230,9 +240,10 @@ export default function Home() {
               </Card>
             </Link>
 
-            <Link to="/calculator">
-              <Card className="p-6 border-muted hover:shadow-lg transition-all h-full">
-                <Calculator className="h-10 w-10 text-secondary mb-4" />
+            <Link to="/calculator" className="group">
+              <Card className="p-6 card-elevated h-full relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full blur-[60px] -z-10" />
+                <Calculator className="h-10 w-10 text-secondary mb-4 group-hover:scale-110 transition-transform" />
                 <h3 className="font-semibold text-lg mb-2">Bioprinting Calculator</h3>
                 <p className="text-sm text-muted-foreground">
                   Interactive protocol generator with stability analysis.
@@ -240,9 +251,10 @@ export default function Home() {
               </Card>
             </Link>
 
-            <Link to="/ai-assistant">
-              <Card className="p-6 border-muted hover:shadow-lg transition-all h-full">
-                <Brain className="h-10 w-10 text-accent mb-4" />
+            <Link to="/ai-assistant" className="group">
+              <Card className="p-6 card-elevated h-full relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-[60px] -z-10" />
+                <Brain className="h-10 w-10 text-accent mb-4 group-hover:scale-110 transition-transform" />
                 <h3 className="font-semibold text-lg mb-2">AI Assistant</h3>
                 <p className="text-sm text-muted-foreground">
                   Chat with AI powered by research knowledge base.
@@ -250,9 +262,10 @@ export default function Home() {
               </Card>
             </Link>
 
-            <Link to="/technology">
-              <Card className="p-6 border-muted hover:shadow-lg transition-all h-full">
-                <Zap className="h-10 w-10 text-mission mb-4" />
+            <Link to="/technology" className="group">
+              <Card className="p-6 card-elevated h-full relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-mission/5 rounded-full blur-[60px] -z-10" />
+                <Zap className="h-10 w-10 text-mission mb-4 group-hover:scale-110 transition-transform" />
                 <h3 className="font-semibold text-lg mb-2">Technology Stack</h3>
                 <p className="text-sm text-muted-foreground">
                   μSTE, FRESH, EWOD, ISS BFF experiments.
@@ -260,9 +273,10 @@ export default function Home() {
               </Card>
             </Link>
 
-            <Link to="/safety">
-              <Card className="p-6 border-muted hover:shadow-lg transition-all h-full">
-                <Shield className="h-10 w-10 text-nebula mb-4" />
+            <Link to="/safety" className="group">
+              <Card className="p-6 card-elevated h-full relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-nebula/5 rounded-full blur-[60px] -z-10" />
+                <Shield className="h-10 w-10 text-nebula mb-4 group-hover:scale-110 transition-transform" />
                 <h3 className="font-semibold text-lg mb-2">Safety & Standards</h3>
                 <p className="text-sm text-muted-foreground">
                   ISO 13485, FDA guidelines, NASA HRP requirements.
@@ -270,7 +284,8 @@ export default function Home() {
               </Card>
             </Link>
 
-            <Card className="p-6 border-primary/50 bg-primary/5 hover:shadow-lg transition-all h-full">
+            <Card className="p-6 card-glow h-full relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[60px] -z-10" />
               <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                 <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
               </div>
