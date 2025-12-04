@@ -6,6 +6,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Brain, Send, User, Bot, Loader2, Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { motion } from "framer-motion";
+import { fadeInUp, fadeInScale } from "@/lib/animations";
 
 interface Message {
   role: "user" | "assistant";
@@ -168,92 +170,112 @@ export default function AIAssistant() {
   return (
     <div className="min-h-screen pt-24 pb-20 px-4">
       <div className="container mx-auto max-w-4xl">
-        <div className="text-center mb-8">
+        <motion.div 
+          className="text-center mb-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUp}
+        >
           <h1 className="text-4xl md:text-5xl font-semibold mb-4 tracking-tight">
             <span className="text-gradient">AI Knowledge</span> Assistant
           </h1>
           <p className="text-lg text-muted-foreground">
             Chat with AI powered by research knowledge base
           </p>
-        </div>
+        </motion.div>
 
-        <Card className="border-muted shadow-lg overflow-hidden">
-          <div className="flex items-center justify-between p-4 border-b border-border">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-              <span className="text-sm font-medium">AI Assistant Active</span>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInScale}
+        >
+          <Card className="border-muted shadow-lg overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b border-border">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                <span className="text-sm font-medium">AI Assistant Active</span>
+              </div>
+              {sessionId && (
+                <Button onClick={exportChat} size="sm" variant="outline">
+                  <Download className="h-4 w-4 mr-2" />
+                  Export
+                </Button>
+              )}
             </div>
-            {sessionId && (
-              <Button onClick={exportChat} size="sm" variant="outline">
-                <Download className="h-4 w-4 mr-2" />
-                Export
-              </Button>
-            )}
-          </div>
 
-          <ScrollArea className="h-[500px] p-6" ref={scrollRef}>
-            <div className="space-y-4">
-              {messages.map((message, index) => (
-                <div
-                  key={index}
-                  className={`flex gap-3 ${
-                    message.role === "user" ? "justify-end" : "justify-start"
-                  }`}
-                >
-                  {message.role === "assistant" && (
+            <ScrollArea className="h-[500px] p-6" ref={scrollRef}>
+              <div className="space-y-4">
+                {messages.map((message, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className={`flex gap-3 ${
+                      message.role === "user" ? "justify-end" : "justify-start"
+                    }`}
+                  >
+                    {message.role === "assistant" && (
+                      <div className="p-2 rounded-lg bg-primary/10 h-fit">
+                        <Bot className="h-5 w-5 text-primary" />
+                      </div>
+                    )}
+                    <div
+                      className={`max-w-[80%] p-4 rounded-lg ${
+                        message.role === "user"
+                          ? "bg-primary/10 border border-primary/20"
+                          : "bg-muted"
+                      }`}
+                    >
+                      <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                        {message.content}
+                      </p>
+                    </div>
+                    {message.role === "user" && (
+                      <div className="p-2 rounded-lg bg-secondary/10 h-fit">
+                        <User className="h-5 w-5 text-secondary" />
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+                {isLoading && (
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="flex gap-3 justify-start"
+                  >
                     <div className="p-2 rounded-lg bg-primary/10 h-fit">
                       <Bot className="h-5 w-5 text-primary" />
                     </div>
-                  )}
-                  <div
-                    className={`max-w-[80%] p-4 rounded-lg ${
-                      message.role === "user"
-                        ? "bg-primary/10 border border-primary/20"
-                        : "bg-muted"
-                    }`}
-                  >
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap">
-                      {message.content}
-                    </p>
-                  </div>
-                  {message.role === "user" && (
-                    <div className="p-2 rounded-lg bg-secondary/10 h-fit">
-                      <User className="h-5 w-5 text-secondary" />
+                    <div className="bg-muted p-4 rounded-lg">
+                      <Loader2 className="h-5 w-5 animate-spin text-primary" />
                     </div>
-                  )}
-                </div>
-              ))}
-              {isLoading && (
-                <div className="flex gap-3 justify-start">
-                  <div className="p-2 rounded-lg bg-primary/10 h-fit">
-                    <Bot className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="bg-muted p-4 rounded-lg">
-                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                  </div>
-                </div>
-              )}
-            </div>
-          </ScrollArea>
+                  </motion.div>
+                )}
+              </div>
+            </ScrollArea>
 
-          <div className="p-4 border-t border-border">
-            <div className="flex gap-2">
-              <Input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyPress={(e) => e.key === "Enter" && !isLoading && handleSend()}
-                placeholder="Ask about microgravity bioprinting..."
-                disabled={isLoading}
-              />
-              <Button
-                onClick={handleSend}
-                disabled={isLoading || !input.trim()}
-              >
-                <Send className="h-4 w-4" />
-              </Button>
+            <div className="p-4 border-t border-border">
+              <div className="flex gap-2">
+                <Input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyPress={(e) => e.key === "Enter" && !isLoading && handleSend()}
+                  placeholder="Ask about microgravity bioprinting..."
+                  disabled={isLoading}
+                />
+                <Button
+                  onClick={handleSend}
+                  disabled={isLoading || !input.trim()}
+                >
+                  <Send className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </motion.div>
       </div>
     </div>
   );

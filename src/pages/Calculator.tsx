@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calculator as CalcIcon, Download, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { motion } from "framer-motion";
+import { fadeInUp, fadeInScale, staggerContainer, staggerItem } from "@/lib/animations";
 
 interface CalculationResults {
   bondNumber: number;
@@ -109,119 +111,144 @@ export default function Calculator() {
   return (
     <div className="min-h-screen pt-24 pb-20 px-4">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
+        <motion.div 
+          className="text-center mb-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUp}
+        >
           <h1 className="text-4xl md:text-5xl font-semibold mb-4 tracking-tight">
             <span className="text-gradient">Bioprinting</span> Calculator
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Interactive protocol generator with dimensionless analysis
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Input Form */}
-          <Card className="p-8 border-muted shadow-lg">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-lg bg-primary/10">
-                <CalcIcon className="h-6 w-6 text-primary" />
-              </div>
-              <h2 className="text-2xl font-semibold">Parameters</h2>
-            </div>
-
-            <div className="space-y-4">
-              <div>
-                <Label htmlFor="tissue">Tissue Type</Label>
-                <Select value={tissueType} onValueChange={setTissueType}>
-                  <SelectTrigger id="tissue">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="liver">Liver Tissue</SelectItem>
-                    <SelectItem value="cardiac">Cardiac Tissue</SelectItem>
-                    <SelectItem value="skin">Skin Tissue</SelectItem>
-                    <SelectItem value="bone">Bone Tissue</SelectItem>
-                    <SelectItem value="cartilage">Cartilage</SelectItem>
-                    <SelectItem value="vascular">Vascular Tissue</SelectItem>
-                  </SelectContent>
-                </Select>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <Card className="p-8 border-muted shadow-lg">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <CalcIcon className="h-6 w-6 text-primary" />
+                </div>
+                <h2 className="text-2xl font-semibold">Parameters</h2>
               </div>
 
-              <div>
-                <Label htmlFor="viscosity">Bioink Viscosity (Pa·s)</Label>
-                <Input
-                  id="viscosity"
-                  type="number"
-                  step="0.01"
-                  value={viscosity}
-                  onChange={(e) => setViscosity(e.target.value)}
-                />
-                <p className="text-xs text-muted-foreground mt-1">Range: 0.01 - 1.0 Pa·s</p>
-              </div>
+              <motion.div 
+                className="space-y-4"
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+              >
+                <motion.div variants={staggerItem}>
+                  <Label htmlFor="tissue">Tissue Type</Label>
+                  <Select value={tissueType} onValueChange={setTissueType}>
+                    <SelectTrigger id="tissue">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="liver">Liver Tissue</SelectItem>
+                      <SelectItem value="cardiac">Cardiac Tissue</SelectItem>
+                      <SelectItem value="skin">Skin Tissue</SelectItem>
+                      <SelectItem value="bone">Bone Tissue</SelectItem>
+                      <SelectItem value="cartilage">Cartilage</SelectItem>
+                      <SelectItem value="vascular">Vascular Tissue</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </motion.div>
 
-              <div>
-                <Label htmlFor="size">Print Size (mm)</Label>
-                <Input
-                  id="size"
-                  type="number"
-                  step="1"
-                  value={printSize}
-                  onChange={(e) => setPrintSize(e.target.value)}
-                />
-              </div>
+                <motion.div variants={staggerItem}>
+                  <Label htmlFor="viscosity">Bioink Viscosity (Pa·s)</Label>
+                  <Input
+                    id="viscosity"
+                    type="number"
+                    step="0.01"
+                    value={viscosity}
+                    onChange={(e) => setViscosity(e.target.value)}
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">Range: 0.01 - 1.0 Pa·s</p>
+                </motion.div>
 
-              <div>
-                <Label htmlFor="nozzle">Nozzle Diameter (μm)</Label>
-                <Input
-                  id="nozzle"
-                  type="number"
-                  step="10"
-                  value={nozzleDiameter}
-                  onChange={(e) => setNozzleDiameter(e.target.value)}
-                />
-                <p className="text-xs text-muted-foreground mt-1">Common: 100-400 μm</p>
-              </div>
+                <motion.div variants={staggerItem}>
+                  <Label htmlFor="size">Print Size (mm)</Label>
+                  <Input
+                    id="size"
+                    type="number"
+                    step="1"
+                    value={printSize}
+                    onChange={(e) => setPrintSize(e.target.value)}
+                  />
+                </motion.div>
 
-              <div>
-                <Label htmlFor="temp">Temperature (°C)</Label>
-                <Input
-                  id="temp"
-                  type="number"
-                  step="1"
-                  value={temperature}
-                  onChange={(e) => setTemperature(e.target.value)}
-                />
-              </div>
+                <motion.div variants={staggerItem}>
+                  <Label htmlFor="nozzle">Nozzle Diameter (μm)</Label>
+                  <Input
+                    id="nozzle"
+                    type="number"
+                    step="10"
+                    value={nozzleDiameter}
+                    onChange={(e) => setNozzleDiameter(e.target.value)}
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">Common: 100-400 μm</p>
+                </motion.div>
 
-              <div>
-                <Label htmlFor="gravity">Gravity (m/s²)</Label>
-                <Input
-                  id="gravity"
-                  type="number"
-                  step="0.000001"
-                  value={gravity}
-                  onChange={(e) => setGravity(e.target.value)}
-                />
-                <p className="text-xs text-muted-foreground mt-1">ISS: 1×10⁻⁶, Earth: 9.8</p>
-              </div>
+                <motion.div variants={staggerItem}>
+                  <Label htmlFor="temp">Temperature (°C)</Label>
+                  <Input
+                    id="temp"
+                    type="number"
+                    step="1"
+                    value={temperature}
+                    onChange={(e) => setTemperature(e.target.value)}
+                  />
+                </motion.div>
 
-              <div className="flex gap-2 pt-4">
-                <Button 
-                  onClick={calculateProtocol} 
-                  className="flex-1" 
-                  disabled={isCalculating}
-                >
-                  <CalcIcon className="h-4 w-4 mr-2" />
-                  {isCalculating ? "Calculating..." : "Calculate"}
-                </Button>
-                <Button onClick={resetForm} variant="outline">
-                  <RefreshCw className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </Card>
+                <motion.div variants={staggerItem}>
+                  <Label htmlFor="gravity">Gravity (m/s²)</Label>
+                  <Input
+                    id="gravity"
+                    type="number"
+                    step="0.000001"
+                    value={gravity}
+                    onChange={(e) => setGravity(e.target.value)}
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">ISS: 1×10⁻⁶, Earth: 9.8</p>
+                </motion.div>
+
+                <motion.div className="flex gap-2 pt-4" variants={staggerItem}>
+                  <Button 
+                    onClick={calculateProtocol} 
+                    className="flex-1" 
+                    disabled={isCalculating}
+                  >
+                    <CalcIcon className="h-4 w-4 mr-2" />
+                    {isCalculating ? "Calculating..." : "Calculate"}
+                  </Button>
+                  <Button onClick={resetForm} variant="outline">
+                    <RefreshCw className="h-4 w-4" />
+                  </Button>
+                </motion.div>
+              </motion.div>
+            </Card>
+          </motion.div>
 
           {/* Results */}
-          <div className="space-y-6">
+          <motion.div 
+            className="space-y-6"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInScale}
+          >
             {results ? (
               <>
                 <Card className="p-8 border-muted shadow-lg">
@@ -233,13 +260,18 @@ export default function Calculator() {
                     </Button>
                   </div>
 
-                  <div className="space-y-6">
-                    <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
+                  <motion.div 
+                    className="space-y-6"
+                    variants={staggerContainer}
+                    initial="hidden"
+                    animate="visible"
+                  >
+                    <motion.div className="p-4 bg-primary/5 border border-primary/20 rounded-lg" variants={staggerItem}>
                       <div className="text-sm text-muted-foreground mb-1">Environment</div>
                       <div className="text-xl font-semibold text-primary">{results.flowRegime}</div>
-                    </div>
+                    </motion.div>
 
-                    <div>
+                    <motion.div variants={staggerItem}>
                       <h3 className="font-semibold mb-3">Dimensionless Numbers</h3>
                       <div className="space-y-2">
                         <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
@@ -255,35 +287,41 @@ export default function Calculator() {
                           <span className="font-mono text-accent">{results.weberNumber.toExponential(3)}</span>
                         </div>
                       </div>
-                    </div>
-                  </div>
+                    </motion.div>
+                  </motion.div>
                 </Card>
 
-                <Card className="p-8 border-primary/20 bg-primary/5 shadow-lg">
-                  <h3 className="text-xl font-semibold mb-4 text-gradient">
-                    Recommended Protocol
-                  </h3>
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="font-medium">Print Speed:</span>
-                      <span className="font-mono text-primary">{results.printSpeed.toFixed(3)} mm/s</span>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  <Card className="p-8 border-primary/20 bg-primary/5 shadow-lg">
+                    <h3 className="text-xl font-semibold mb-4 text-gradient">
+                      Recommended Protocol
+                    </h3>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="font-medium">Print Speed:</span>
+                        <span className="font-mono text-primary">{results.printSpeed.toFixed(3)} mm/s</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">Pressure:</span>
+                        <span className="font-mono text-secondary">{results.extrusionPressure.toFixed(1)} kPa</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">Cell Viability:</span>
+                        <span className={`font-mono ${results.cellViability > 90 ? 'text-primary' : 'text-accent'}`}>
+                          {results.cellViability.toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="pt-3 border-t border-border">
+                        <div className="text-sm text-muted-foreground mb-1">Stability Assessment:</div>
+                        <div className="text-sm font-medium">{results.stability}</div>
+                      </div>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Pressure:</span>
-                      <span className="font-mono text-secondary">{results.extrusionPressure.toFixed(1)} kPa</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Cell Viability:</span>
-                      <span className={`font-mono ${results.cellViability > 90 ? 'text-primary' : 'text-accent'}`}>
-                        {results.cellViability.toFixed(1)}%
-                      </span>
-                    </div>
-                    <div className="pt-3 border-t border-border">
-                      <div className="text-sm text-muted-foreground mb-1">Stability Assessment:</div>
-                      <div className="text-sm font-medium">{results.stability}</div>
-                    </div>
-                  </div>
-                </Card>
+                  </Card>
+                </motion.div>
               </>
             ) : (
               <Card className="p-12 border-muted text-center">
@@ -293,7 +331,7 @@ export default function Calculator() {
                 </p>
               </Card>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>
