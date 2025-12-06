@@ -8,7 +8,7 @@ import { Calculator as CalcIcon, Download, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
-import { fadeInUp, fadeInScale, staggerContainer, staggerItem } from "@/lib/animations";
+import { fadeInUp, fadeInScale, staggerContainer, staggerItem, buttonHover, buttonTap } from "@/lib/animations";
 
 interface CalculationResults {
   bondNumber: number;
@@ -225,17 +225,21 @@ export default function Calculator() {
                 </motion.div>
 
                 <motion.div className="flex gap-2 pt-4" variants={staggerItem}>
-                  <Button 
-                    onClick={calculateProtocol} 
-                    className="flex-1" 
-                    disabled={isCalculating}
-                  >
-                    <CalcIcon className="h-4 w-4 mr-2" />
-                    {isCalculating ? "Calculating..." : "Calculate"}
-                  </Button>
-                  <Button onClick={resetForm} variant="outline">
-                    <RefreshCw className="h-4 w-4" />
-                  </Button>
+                  <motion.div className="flex-1" whileHover={buttonHover} whileTap={buttonTap}>
+                    <Button 
+                      onClick={calculateProtocol} 
+                      className="w-full" 
+                      disabled={isCalculating}
+                    >
+                      <CalcIcon className="h-4 w-4 mr-2" />
+                      {isCalculating ? "Calculating..." : "Calculate"}
+                    </Button>
+                  </motion.div>
+                  <motion.div whileHover={buttonHover} whileTap={buttonTap}>
+                    <Button onClick={resetForm} variant="outline">
+                      <RefreshCw className="h-4 w-4" />
+                    </Button>
+                  </motion.div>
                 </motion.div>
               </motion.div>
             </Card>
@@ -266,10 +270,14 @@ export default function Calculator() {
                     initial="hidden"
                     animate="visible"
                   >
-                    <motion.div className="p-4 bg-primary/5 border border-primary/20 rounded-lg" variants={staggerItem}>
-                      <div className="text-sm text-muted-foreground mb-1">Environment</div>
-                      <div className="text-xl font-semibold text-primary">{results.flowRegime}</div>
-                    </motion.div>
+                  <motion.div 
+                    className="p-4 bg-primary/5 border border-primary/20 rounded-lg" 
+                    variants={staggerItem}
+                    whileHover={{ scale: 1.02, boxShadow: "0 0 20px hsla(215, 85%, 55%, 0.3)" }}
+                  >
+                    <div className="text-sm text-muted-foreground mb-1">Environment</div>
+                    <div className="text-xl font-semibold text-primary">{results.flowRegime}</div>
+                  </motion.div>
 
                     <motion.div variants={staggerItem}>
                       <h3 className="font-semibold mb-3">Dimensionless Numbers</h3>

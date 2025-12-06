@@ -7,7 +7,7 @@ import { Brain, Send, User, Bot, Loader2, Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
-import { fadeInUp, fadeInScale } from "@/lib/animations";
+import { fadeInUp, fadeInScale, buttonHover, buttonTap } from "@/lib/animations";
 
 interface Message {
   role: "user" | "assistant";
@@ -198,10 +198,12 @@ export default function AIAssistant() {
                 <span className="text-sm font-medium">AI Assistant Active</span>
               </div>
               {sessionId && (
-                <Button onClick={exportChat} size="sm" variant="outline">
-                  <Download className="h-4 w-4 mr-2" />
-                  Export
-                </Button>
+                <motion.div whileHover={buttonHover} whileTap={buttonTap}>
+                  <Button onClick={exportChat} size="sm" variant="outline">
+                    <Download className="h-4 w-4 mr-2" />
+                    Export
+                  </Button>
+                </motion.div>
               )}
             </div>
 
@@ -265,13 +267,16 @@ export default function AIAssistant() {
                   onKeyPress={(e) => e.key === "Enter" && !isLoading && handleSend()}
                   placeholder="Ask about microgravity bioprinting..."
                   disabled={isLoading}
+                  className="transition-all focus:ring-2 focus:ring-primary/50"
                 />
-                <Button
-                  onClick={handleSend}
-                  disabled={isLoading || !input.trim()}
-                >
-                  <Send className="h-4 w-4" />
-                </Button>
+                <motion.div whileHover={buttonHover} whileTap={buttonTap}>
+                  <Button
+                    onClick={handleSend}
+                    disabled={isLoading || !input.trim()}
+                  >
+                    <Send className="h-4 w-4" />
+                  </Button>
+                </motion.div>
               </div>
             </div>
           </Card>

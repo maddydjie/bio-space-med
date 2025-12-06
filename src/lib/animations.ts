@@ -55,3 +55,36 @@ export const slideInRight: Variants = {
     transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
   }
 };
+
+// Hover micro-interactions
+export const cardHover = {
+  scale: 1.02,
+  y: -4,
+  transition: { duration: 0.3, ease: "easeOut" as const }
+};
+
+export const cardTap = {
+  scale: 0.98,
+  transition: { duration: 0.1 }
+};
+
+export const buttonHover = {
+  scale: 1.05,
+  transition: { duration: 0.2, ease: "easeOut" as const }
+};
+
+export const buttonTap = {
+  scale: 0.95,
+  transition: { duration: 0.1 }
+};
+
+export const iconHover = {
+  scale: 1.15,
+  rotate: 5,
+  transition: { duration: 0.3, ease: "easeOut" as const }
+};
+
+export const glowHover = {
+  boxShadow: "0 0 30px hsla(215, 85%, 55%, 0.4), 0 0 60px hsla(215, 85%, 55%, 0.2)",
+  transition: { duration: 0.3 }
+};
