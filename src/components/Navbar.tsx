@@ -1,11 +1,16 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Rocket, Menu, X } from "lucide-react";
+import { Rocket, Menu, X, LogIn, LogOut, User } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 
 export const Navbar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, signOut, loading } = useAuth();
+  const { toast } = useToast();
 
   const navItems = [
     { path: "/", label: "Home" },
@@ -17,6 +22,15 @@ export const Navbar = () => {
   ];
 
   const isActive = (path: string) => location.pathname === path;
+
+  const handleSignOut = async () => {
+    await signOut();
+    toast({
+      title: "Signed out",
+      description: "You have been signed out successfully.",
+    });
+    navigate("/");
+  };
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/60 backdrop-blur-xl border-b border-primary/20 shadow-lg">
@@ -44,6 +58,33 @@ export const Navbar = () => {
                 {item.label}
               </Link>
             ))}
+            
+            {/* Auth Button */}
+            {!loading && (
+              user ? (
+                <div className="flex items-center gap-2 ml-2">
+                  <span className="text-xs text-muted-foreground hidden lg:block">
+                    {user.email}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleSignOut}
+                    className="gap-2"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span className="hidden lg:inline">Sign Out</span>
+                  </Button>
+                </div>
+              ) : (
+                <Link to="/auth" className="ml-2">
+                  <Button variant="default" size="sm" className="gap-2">
+                    <LogIn className="h-4 w-4" />
+                    Sign In
+                  </Button>
+                </Link>
+              )
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -74,6 +115,41 @@ export const Navbar = () => {
                 {item.label}
               </Link>
             ))}
+            
+            {/* Mobile Auth */}
+            {!loading && (
+              user ? (
+                <div className="px-4 pt-2 space-y-2 border-t border-border mt-2">
+                  <p className="text-xs text-muted-foreground flex items-center gap-2">
+                    <User className="h-3 w-3" />
+                    {user.email}
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      handleSignOut();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="w-full gap-2"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Sign Out
+                  </Button>
+                </div>
+              ) : (
+                <Link 
+                  to="/auth" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-4 pt-2 border-t border-border mt-2"
+                >
+                  <Button variant="default" size="sm" className="w-full gap-2">
+                    <LogIn className="h-4 w-4" />
+                    Sign In
+                  </Button>
+                </Link>
+              )
+            )}
           </div>
         )}
       </div>

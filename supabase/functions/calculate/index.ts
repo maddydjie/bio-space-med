@@ -21,10 +21,24 @@ serve(async (req) => {
       gravity 
     } = await req.json();
 
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
-    );
+    // Get the authorization header to extract user info
+    const authHeader = req.headers.get("authorization");
+    let userId: string | null = null;
+
+    // Create supabase client with user's token if available
+    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // Try to get user from auth header
+    if (authHeader) {
+      const token = authHeader.replace("Bearer ", "");
+      const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+      if (!authError && user) {
+        userId = user.id;
+        console.log("Authenticated user:", userId);
+      }
+    }
 
     // Convert inputs
     const mu = parseFloat(viscosity);
@@ -97,10 +111,11 @@ serve(async (req) => {
       stability: stability
     };
 
-    // Save to database
+    // Save to database - include user_id if authenticated
     const { data: savedCalc, error: saveError } = await supabase
       .from("calculations")
       .insert({
+        user_id: userId,
         tissue_type: tissueType,
         viscosity: parseFloat(viscosity),
         print_size: parseFloat(printSize),
@@ -120,6 +135,8 @@ serve(async (req) => {
 
     if (saveError) {
       console.error("Error saving calculation:", saveError);
+    } else {
+      console.log("Calculation saved with ID:", savedCalc?.id);
     }
 
     return new Response(
