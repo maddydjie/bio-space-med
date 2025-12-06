@@ -208,22 +208,28 @@ export default function Home() {
               className="flex flex-wrap gap-4 justify-center pt-4"
             >
               <Link to="/calculator">
-                <Button size="lg" className="gap-2 shadow-lg">
-                  <Calculator className="h-5 w-5" />
-                  Calculator
-                </Button>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button size="lg" className="gap-2 shadow-lg">
+                    <Calculator className="h-5 w-5" />
+                    Calculator
+                  </Button>
+                </motion.div>
               </Link>
               <Link to="/physics">
-                <Button size="lg" variant="outline" className="gap-2">
-                  <Beaker className="h-5 w-5" />
-                  Physics
-                </Button>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button size="lg" variant="outline" className="gap-2">
+                    <Beaker className="h-5 w-5" />
+                    Physics
+                  </Button>
+                </motion.div>
               </Link>
               <Link to="/ai-assistant">
-                <Button size="lg" variant="outline" className="gap-2">
-                  <Brain className="h-5 w-5" />
-                  AI Assistant
-                </Button>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button size="lg" variant="outline" className="gap-2">
+                    <Brain className="h-5 w-5" />
+                    AI Assistant
+                  </Button>
+                </motion.div>
               </Link>
             </motion.div>
           </motion.div>
@@ -240,20 +246,20 @@ export default function Home() {
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
           >
-            <motion.div variants={staggerItem}>
-              <Card className="p-8 text-center card-elevated group">
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.02, y: -4 }} whileTap={{ scale: 0.98 }}>
+              <Card className="p-8 text-center card-elevated group cursor-default">
                 <div className="text-5xl font-semibold text-gradient mb-3">68%</div>
                 <div className="text-sm text-muted-foreground">Mission medical emergency risk</div>
               </Card>
             </motion.div>
-            <motion.div variants={staggerItem}>
-              <Card className="p-8 text-center card-elevated group">
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.02, y: -4 }} whileTap={{ scale: 0.98 }}>
+              <Card className="p-8 text-center card-elevated group cursor-default">
                 <div className="text-5xl font-semibold text-gradient-nebula mb-3">10⁻⁶g</div>
                 <div className="text-sm text-muted-foreground">Microgravity on ISS</div>
               </Card>
             </motion.div>
-            <motion.div variants={staggerItem}>
-              <Card className="p-8 text-center card-elevated group">
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.02, y: -4 }} whileTap={{ scale: 0.98 }}>
+              <Card className="p-8 text-center card-elevated group cursor-default">
                 <div className="text-5xl font-semibold text-gradient mb-3">+35%</div>
                 <div className="text-sm text-muted-foreground">Cell viability improvement</div>
               </Card>
@@ -340,11 +346,13 @@ export default function Home() {
             viewport={{ once: true, margin: "-50px" }}
             variants={staggerContainer}
           >
-            <motion.div variants={staggerItem}>
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
               <Link to="/physics" className="group block h-full">
                 <Card className="p-6 card-elevated h-full relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[60px] -z-10" />
-                  <Beaker className="h-10 w-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
+                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
+                    <Beaker className="h-10 w-10 text-primary mb-4" />
+                  </motion.div>
                   <h3 className="font-semibold text-lg mb-2">Microgravity Physics</h3>
                   <p className="text-sm text-muted-foreground">
                     Bond, Capillary, Weber numbers. Earth vs Space comparisons.
@@ -353,11 +361,13 @@ export default function Home() {
               </Link>
             </motion.div>
 
-            <motion.div variants={staggerItem}>
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
               <Link to="/calculator" className="group block h-full">
                 <Card className="p-6 card-elevated h-full relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full blur-[60px] -z-10" />
-                  <Calculator className="h-10 w-10 text-secondary mb-4 group-hover:scale-110 transition-transform" />
+                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
+                    <Calculator className="h-10 w-10 text-secondary mb-4" />
+                  </motion.div>
                   <h3 className="font-semibold text-lg mb-2">Bioprinting Calculator</h3>
                   <p className="text-sm text-muted-foreground">
                     Interactive protocol generator with stability analysis.
@@ -366,11 +376,13 @@ export default function Home() {
               </Link>
             </motion.div>
 
-            <motion.div variants={staggerItem}>
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
               <Link to="/ai-assistant" className="group block h-full">
                 <Card className="p-6 card-elevated h-full relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-[60px] -z-10" />
-                  <Brain className="h-10 w-10 text-accent mb-4 group-hover:scale-110 transition-transform" />
+                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
+                    <Brain className="h-10 w-10 text-accent mb-4" />
+                  </motion.div>
                   <h3 className="font-semibold text-lg mb-2">AI Assistant</h3>
                   <p className="text-sm text-muted-foreground">
                     Chat with AI powered by research knowledge base.
@@ -379,11 +391,13 @@ export default function Home() {
               </Link>
             </motion.div>
 
-            <motion.div variants={staggerItem}>
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
               <Link to="/technology" className="group block h-full">
                 <Card className="p-6 card-elevated h-full relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-mission/5 rounded-full blur-[60px] -z-10" />
-                  <Zap className="h-10 w-10 text-mission mb-4 group-hover:scale-110 transition-transform" />
+                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
+                    <Zap className="h-10 w-10 text-mission mb-4" />
+                  </motion.div>
                   <h3 className="font-semibold text-lg mb-2">Technology Stack</h3>
                   <p className="text-sm text-muted-foreground">
                     μSTE, FRESH, EWOD, ISS BFF experiments.
@@ -392,11 +406,13 @@ export default function Home() {
               </Link>
             </motion.div>
 
-            <motion.div variants={staggerItem}>
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
               <Link to="/safety" className="group block h-full">
                 <Card className="p-6 card-elevated h-full relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-nebula/5 rounded-full blur-[60px] -z-10" />
-                  <Shield className="h-10 w-10 text-nebula mb-4 group-hover:scale-110 transition-transform" />
+                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
+                    <Shield className="h-10 w-10 text-nebula mb-4" />
+                  </motion.div>
                   <h3 className="font-semibold text-lg mb-2">Safety & Standards</h3>
                   <p className="text-sm text-muted-foreground">
                     ISO 13485, FDA guidelines, NASA HRP requirements.
@@ -405,8 +421,8 @@ export default function Home() {
               </Link>
             </motion.div>
 
-            <motion.div variants={staggerItem}>
-              <Card className="p-6 card-glow h-full relative overflow-hidden group">
+            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
+              <Card className="p-6 card-glow h-full relative overflow-hidden group cursor-default">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[60px] -z-10" />
                 <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                   <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
