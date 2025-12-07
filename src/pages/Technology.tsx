@@ -463,51 +463,6 @@ export default function Technology() {
           </Card>
         </motion.div>
 
-        {/* Future Outlook */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeInScale}
-        >
-          <Card className="glass-card p-8 bg-gradient-to-br from-mission/10 to-primary/10 border-mission/30">
-            <h2 className="font-orbitron font-bold text-2xl mb-6 text-gradient-mission">Technology Roadmap</h2>
-
-            <div className="space-y-4">
-              <div className="flex items-start gap-4">
-                <div className="w-20 flex-shrink-0 text-sm font-mono text-mission">2024-25</div>
-                <div className="flex-1 p-4 glass-card rounded">
-                  <p className="font-semibold">Expanded ISS Operations</p>
-                  <p className="text-sm text-muted-foreground">BFF upgrades, new bioink formulations, cardiac tissue focus</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-20 flex-shrink-0 text-sm font-mono text-primary">2026-28</div>
-                <div className="flex-1 p-4 glass-card rounded">
-                  <p className="font-semibold">Commercial Space Stations</p>
-                  <p className="text-sm text-muted-foreground">Dedicated manufacturing modules, return-to-Earth tissue products</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-20 flex-shrink-0 text-sm font-mono text-secondary">2028-30</div>
-                <div className="flex-1 p-4 glass-card rounded">
-                  <p className="font-semibold">Lunar Gateway Integration</p>
-                  <p className="text-sm text-muted-foreground">First deep-space bioprinting, Artemis mission medical support</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-20 flex-shrink-0 text-sm font-mono text-accent">2030+</div>
-                <div className="flex-1 p-4 glass-card rounded">
-                  <p className="font-semibold">Mars Mission Ready</p>
-                  <p className="text-sm text-muted-foreground">Autonomous bioprinting systems, complete medical independence</p>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </motion.div>
       </div>
     </div>
   );

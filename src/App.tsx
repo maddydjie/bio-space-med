@@ -15,7 +15,6 @@ const Physics = lazy(() => import("./pages/Physics"));
 const Calculator = lazy(() => import("./pages/Calculator"));
 const AIAssistant = lazy(() => import("./pages/AIAssistant"));
 const Technology = lazy(() => import("./pages/Technology"));
-const Safety = lazy(() => import("./pages/Safety"));
 const Auth = lazy(() => import("./pages/Auth"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -36,7 +35,6 @@ const App = () => (
               <Route path="/calculator" element={<Calculator />} />
               <Route path="/ai-assistant" element={<AIAssistant />} />
               <Route path="/technology" element={<Technology />} />
-              <Route path="/safety" element={<Safety />} />
               <Route path="/auth" element={<Auth />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
