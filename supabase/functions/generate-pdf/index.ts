@@ -1,10 +1,18 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
+
+// Input validation schema
+const generatePdfSchema = z.object({
+  sessionId: z.string().uuid().optional().nullable(),
+  calculationId: z.string().uuid().optional().nullable(),
+  type: z.enum(["chat", "calculation"]),
+});
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -12,7 +20,22 @@ serve(async (req) => {
   }
 
   try {
-    const { sessionId, calculationId, type } = await req.json();
+    // Validate input
+    const rawBody = await req.json();
+    const validationResult = generatePdfSchema.safeParse(rawBody);
+    
+    if (!validationResult.success) {
+      console.error("Validation error:", validationResult.error.errors);
+      return new Response(
+        JSON.stringify({ 
+          error: "Invalid input", 
+          details: validationResult.error.errors.map(e => e.message) 
+        }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const { sessionId, calculationId, type } = validationResult.data;
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
@@ -73,6 +96,11 @@ RECOMMENDED PROTOCOL:
 Generated: ${new Date().toISOString()}
 © 2025 BioSpaceMed AI Research Platform
 `;
+    } else {
+      return new Response(
+        JSON.stringify({ error: "Missing required sessionId or calculationId for the specified type" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
     }
 
     content += `\n${"=".repeat(50)}\nThis is a research tool - not a clinical device\n`;
@@ -87,7 +115,7 @@ Generated: ${new Date().toISOString()}
   } catch (error) {
     console.error("PDF generation error:", error);
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error" }),
+      JSON.stringify({ error: "An error occurred processing your request" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }

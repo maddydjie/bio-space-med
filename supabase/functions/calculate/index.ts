@@ -1,10 +1,21 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
+
+// Input validation schema
+const calculateSchema = z.object({
+  tissueType: z.string().min(1).max(50),
+  viscosity: z.string().regex(/^\d+\.?\d*$/, "Invalid viscosity format"),
+  printSize: z.string().regex(/^\d+\.?\d*$/, "Invalid print size format"),
+  nozzleDiameter: z.string().regex(/^\d+\.?\d*$/, "Invalid nozzle diameter format"),
+  temperature: z.string().regex(/^\d+\.?\d*$/, "Invalid temperature format"),
+  gravity: z.string().regex(/^[\d.e\-+]+$/i, "Invalid gravity format"),
+});
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -12,6 +23,21 @@ serve(async (req) => {
   }
 
   try {
+    // Validate input
+    const rawBody = await req.json();
+    const validationResult = calculateSchema.safeParse(rawBody);
+    
+    if (!validationResult.success) {
+      console.error("Validation error:", validationResult.error.errors);
+      return new Response(
+        JSON.stringify({ 
+          error: "Invalid input", 
+          details: validationResult.error.errors.map(e => e.message) 
+        }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     const { 
       tissueType, 
       viscosity, 
@@ -19,7 +45,7 @@ serve(async (req) => {
       nozzleDiameter, 
       temperature, 
       gravity 
-    } = await req.json();
+    } = validationResult.data;
 
     // Get the authorization header to extract user info
     const authHeader = req.headers.get("authorization");
@@ -146,7 +172,7 @@ serve(async (req) => {
   } catch (error) {
     console.error("Calculate error:", error);
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error" }),
+      JSON.stringify({ error: "An error occurred processing your request" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
