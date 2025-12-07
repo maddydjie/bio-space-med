@@ -172,7 +172,16 @@ All colors MUST be HSL.
   }
 
   p, span, li {
-    line-height: 1.7;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    line-height: 1.75;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .text-body-lg {
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
   }
 }
 
