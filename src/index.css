@@ -73,13 +73,14 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    @apply bg-background text-foreground font-sans;
     background: var(--gradient-space);
     background-attachment: fixed;
     position: relative;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    letter-spacing: -0.01em;
   }
 
   /* Animated Starfield */
@@ -145,9 +146,23 @@ All colors MUST be HSL.
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    @apply font-display;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+  }
+
+  h1 {
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-feature-settings: 'liga', 'calt';
+  }
+
+  p, span, li {
+    line-height: 1.7;
   }
 }
 
