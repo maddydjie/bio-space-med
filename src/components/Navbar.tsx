@@ -18,7 +18,6 @@ export const Navbar = () => {
     { path: "/calculator", label: "Calculator" },
     { path: "/ai-assistant", label: "AI Assistant" },
     { path: "/technology", label: "Technology" },
-    { path: "/safety", label: "Safety" },
   ];
 
   const isActive = (path: string) => location.pathname === path;
