@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -55,7 +57,7 @@ All colors MUST be HSL.
     --gradient-space: linear-gradient(135deg, hsl(240, 30%, 8%) 0%, hsl(270, 40%, 15%) 50%, hsl(240, 30%, 8%) 100%);
     --gradient-nebula: linear-gradient(120deg, hsl(270, 65%, 25%) 0%, hsl(215, 85%, 25%) 50%, hsl(190, 85%, 25%) 100%);
     --gradient-mission: radial-gradient(ellipse at top, hsla(25, 95%, 53%, 0.15), transparent 50%);
-    
+
     /* Glowing Shadows */
     --shadow-soft: 0 4px 16px hsla(215, 85%, 35%, 0.2);
     --shadow-medium: 0 8px 32px hsla(215, 85%, 35%, 0.3);
@@ -64,6 +66,10 @@ All colors MUST be HSL.
 
     /* Smooth Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  }
+  .dark {
+    --font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   }
 }
 
@@ -111,12 +117,12 @@ All colors MUST be HSL.
     z-index: 0;
     animation: twinkle 8s ease-in-out infinite, drift 120s linear infinite;
   }
-  
+
   @keyframes twinkle {
     0%, 100% { opacity: 0.5; }
     50% { opacity: 0.8; }
   }
-  
+
   @keyframes drift {
     from { 
       background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; 
@@ -205,7 +211,7 @@ All colors MUST be HSL.
     border: 1px solid hsla(var(--primary) / 0.15);
     transition: var(--transition-smooth);
   }
-  
+
   .card-elevated:hover {
     box-shadow: var(--shadow-glow), inset 0 1px 0 hsla(var(--primary) / 0.2);
     border-color: hsla(var(--primary) / 0.3);
