@@ -41,17 +41,40 @@ serve(async (req) => {
 
     const { messages, sessionId } = validationResult.data;
     
+    // Extract authentication from request headers
+    const authHeader = req.headers.get("authorization");
+    let userId: string | null = null;
+    
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
-    // Create or get session
+    // Validate JWT and extract user ID
+    if (authHeader) {
+      const token = authHeader.replace("Bearer ", "");
+      const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+      if (!authError && user) {
+        userId = user.id;
+        console.log("Authenticated user:", userId);
+      }
+    }
+
+    // Require authentication for chat functionality
+    if (!userId) {
+      console.error("Unauthorized: No valid user token provided");
+      return new Response(
+        JSON.stringify({ error: "Authentication required. Please sign in to use the chat." }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Create or get session - now always associated with authenticated user
     let session_id = sessionId;
     if (!session_id) {
       const { data: newSession, error: sessionError } = await supabase
         .from("chat_sessions")
-        .insert({ title: "New Conversation" })
+        .insert({ title: "New Conversation", user_id: userId })
         .select()
         .single();
       
