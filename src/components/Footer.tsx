@@ -45,11 +45,6 @@ export const Footer = () => {
                   Technology
                 </Link>
               </li>
-              <li>
-                <Link to="/safety" className="hover:text-foreground transition-colors">
-                  Safety & Standards
-                </Link>
-              </li>
             </ul>
           </div>
 
