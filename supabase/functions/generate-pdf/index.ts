@@ -20,6 +20,35 @@ serve(async (req) => {
   }
 
   try {
+    // Verify authentication
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      console.error("Missing or invalid authorization header");
+      return new Response(
+        JSON.stringify({ error: "Authentication required" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const token = authHeader.replace("Bearer ", "");
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
+    );
+
+    // Validate the JWT and get user
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+    if (authError || !user) {
+      console.error("JWT validation failed:", authError);
+      return new Response(
+        JSON.stringify({ error: "Invalid authentication" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const userId = user.id;
+    console.log("Authenticated user:", userId);
+
     // Validate input
     const rawBody = await req.json();
     const validationResult = generatePdfSchema.safeParse(rawBody);
@@ -37,15 +66,33 @@ serve(async (req) => {
 
     const { sessionId, calculationId, type } = validationResult.data;
 
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
-    );
-
     let content = "";
 
     if (type === "chat" && sessionId) {
-      // Get chat messages
+      // First verify ownership of the chat session
+      const { data: session, error: sessionError } = await supabase
+        .from("chat_sessions")
+        .select("user_id")
+        .eq("id", sessionId)
+        .single();
+
+      if (sessionError || !session) {
+        console.error("Session not found:", sessionError);
+        return new Response(
+          JSON.stringify({ error: "Chat session not found" }),
+          { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      if (session.user_id !== userId) {
+        console.error("Unauthorized access attempt: user", userId, "tried to access session owned by", session.user_id);
+        return new Response(
+          JSON.stringify({ error: "Unauthorized access to session" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      // Now safe to fetch messages
       const { data: messages, error } = await supabase
         .from("chat_messages")
         .select("*")
@@ -62,14 +109,29 @@ ${"=".repeat(50)}
         content += `${msg.role.toUpperCase()}: ${msg.content}\n\n`;
       });
     } else if (type === "calculation" && calculationId) {
-      // Get calculation
-      const { data: calc, error } = await supabase
+      // First verify ownership of the calculation
+      const { data: calc, error: calcError } = await supabase
         .from("calculations")
         .select("*")
         .eq("id", calculationId)
         .single();
 
-      if (error) throw error;
+      if (calcError || !calc) {
+        console.error("Calculation not found:", calcError);
+        return new Response(
+          JSON.stringify({ error: "Calculation not found" }),
+          { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      // Allow access to user's own calculations OR anonymous/legacy calculations (null user_id)
+      if (calc.user_id && calc.user_id !== userId) {
+        console.error("Unauthorized access attempt: user", userId, "tried to access calculation owned by", calc.user_id);
+        return new Response(
+          JSON.stringify({ error: "Unauthorized access to calculation" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
 
       content = `BioSpaceMed AI - Bioprinting Protocol Report
 ${"=".repeat(50)}
