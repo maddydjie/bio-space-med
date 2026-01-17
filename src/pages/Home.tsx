@@ -3,7 +3,6 @@ import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Calculator, Brain, Beaker, Shield, Zap } from "lucide-react";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
-import HeroSection from "@/components/HeroSection";
 
 // Animation variants for scroll reveal
 const fadeInUp: Variants = {
@@ -54,7 +53,188 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <HeroSection />
+      <section className="pt-32 pb-20 px-4 relative overflow-hidden">
+        {/* Cosmic Glow Orbs */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] animate-pulse-glow" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1s' }} />
+          <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-accent/8 rounded-full blur-[100px]" />
+        </div>
+        
+        {/* Constellation Lines */}
+        <motion.svg
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          style={{ opacity: lineOpacity }}
+        >
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          
+          {/* Constellation network */}
+          <motion.line
+            x1="15%" y1="25%"
+            x2="85%" y2="35%"
+            stroke="hsl(var(--primary))"
+            strokeWidth="1"
+            strokeOpacity="0.2"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          <motion.line
+            x1="85%" y1="35%"
+            x2="70%" y2="70%"
+            stroke="hsl(var(--secondary))"
+            strokeWidth="1"
+            strokeOpacity="0.2"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          <motion.line
+            x1="30%" y1="60%"
+            x2="70%" y2="70%"
+            stroke="hsl(var(--accent))"
+            strokeWidth="1"
+            strokeOpacity="0.2"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+          
+          <motion.line
+            x1="15%" y1="25%"
+            x2="30%" y2="60%"
+            stroke="hsl(var(--primary))"
+            strokeWidth="1"
+            strokeOpacity="0.15"
+            strokeDasharray="5,5"
+            style={{ strokeDashoffset: dashOffset }}
+            filter="url(#glow)"
+          />
+        </motion.svg>
+
+        {/* Shooting Stars */}
+        {[...Array(5)].map((_, i) => (
+          <motion.div
+            key={`shooting-star-${i}`}
+            className="absolute pointer-events-none"
+            initial={{
+              top: `${Math.random() * 40}%`,
+              left: i % 2 === 0 ? "-5%" : "105%",
+              opacity: 0,
+            }}
+            animate={{
+              top: `${Math.random() * 60 + 40}%`,
+              left: i % 2 === 0 ? "105%" : "-5%",
+              opacity: [0, 1, 1, 0],
+            }}
+            transition={{
+              duration: 1.5 + Math.random() * 0.5,
+              delay: i * 8 + Math.random() * 3,
+              repeat: Infinity,
+              repeatDelay: 35 + Math.random() * 10,
+              ease: "easeInOut",
+            }}
+          >
+            <div className="relative">
+              {/* Star head */}
+              <div className="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_10px_2px_hsl(var(--primary))]" />
+              {/* Trail */}
+              <motion.div
+                className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-primary/80 via-primary/40 to-transparent"
+                style={{
+                  width: "60px",
+                  right: i % 2 === 0 ? "100%" : "auto",
+                  left: i % 2 === 0 ? "auto" : "100%",
+                  transformOrigin: i % 2 === 0 ? "right" : "left",
+                }}
+                animate={{
+                  scaleX: [0, 1, 1, 0],
+                }}
+                transition={{
+                  duration: 1.5 + Math.random() * 0.5,
+                  delay: i * 8 + Math.random() * 3,
+                  repeat: Infinity,
+                  repeatDelay: 35 + Math.random() * 10,
+                  ease: "easeInOut",
+                }}
+              />
+            </div>
+          </motion.div>
+        ))}
+
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <motion.div 
+            className="text-center space-y-8"
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+          >
+            <motion.div 
+              variants={staggerItem}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4"
+            >
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+              <span className="text-sm font-medium text-primary">Microgravity Bioprinting Platform</span>
+            </motion.div>
+
+            <motion.h1 
+              variants={staggerItem}
+              className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.1]"
+            >
+              Space as a Biological
+              <br />
+              <span className="text-gradient">Factory</span>
+            </motion.h1>
+
+            <motion.p 
+              variants={staggerItem}
+              className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+            >
+              Advanced platform combining microgravity physics, 3D bioprinting, and AI knowledge for deep space medical capability
+            </motion.p>
+
+            <motion.div 
+              variants={staggerItem}
+              className="flex flex-wrap gap-4 justify-center pt-4"
+            >
+              <Link to="/calculator">
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button size="lg" className="gap-2 shadow-lg">
+                    <Calculator className="h-5 w-5" />
+                    Calculator
+                  </Button>
+                </motion.div>
+              </Link>
+              <Link to="/physics">
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button size="lg" variant="outline" className="gap-2">
+                    <Beaker className="h-5 w-5" />
+                    Physics
+                  </Button>
+                </motion.div>
+              </Link>
+              <Link to="/ai-assistant">
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button size="lg" variant="outline" className="gap-2">
+                    <Brain className="h-5 w-5" />
+                    AI Assistant
+                  </Button>
+                </motion.div>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
 
       {/* Stats Section */}
       <section className="py-16 px-4 relative">
