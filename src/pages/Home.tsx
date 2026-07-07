@@ -1,476 +1,321 @@
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Calculator, Brain, Beaker, Shield, Zap } from "lucide-react";
-import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+import { ArrowUpRight, Calculator, Brain, Beaker, Shield, Zap } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
-// Animation variants for scroll reveal
-const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 60 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }
-  }
-};
-
-const fadeInScale: Variants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: { 
-    opacity: 1, 
-    scale: 1,
-    transition: { duration: 0.5, ease: "easeOut" }
-  }
-};
-
-const staggerContainer: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1
-    }
-  }
-};
-
-const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" }
-  }
-};
+const partners = [
+  "NASA HRP", "ISS BFF", "μSTE", "FRESH", "EWOD", "Redwire", "Techshot", "ESA",
+];
 
 export default function Home() {
-  const { scrollY } = useScroll();
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
 
-  // Constellation line opacity based on scroll
-  const lineOpacity = useTransform(scrollY, [0, 300, 600], [0.3, 0.6, 0.2]);
-  const dashOffset = useTransform(scrollY, [0, 1000], [0, 100]);
+  // Exploded printer layers — each drifts at different speed as user scrolls
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -260]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -180]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const y4 = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const y5 = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const y6 = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const rot = useTransform(scrollYProgress, [0, 1], [0, 6]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4 relative overflow-hidden">
-        {/* Cosmic Glow Orbs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] animate-pulse-glow" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1s' }} />
-          <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-accent/8 rounded-full blur-[100px]" />
-        </div>
-        
-        {/* Constellation Lines */}
-        <motion.svg
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          style={{ opacity: lineOpacity }}
-        >
-          <defs>
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-              <feMerge>
-                <feMergeNode in="coloredBlur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
-          
-          {/* Constellation network */}
-          <motion.line
-            x1="15%" y1="25%"
-            x2="85%" y2="35%"
-            stroke="hsl(var(--primary))"
-            strokeWidth="1"
-            strokeOpacity="0.2"
-            strokeDasharray="5,5"
-            style={{ strokeDashoffset: dashOffset }}
-            filter="url(#glow)"
-          />
-          
-          <motion.line
-            x1="85%" y1="35%"
-            x2="70%" y2="70%"
-            stroke="hsl(var(--secondary))"
-            strokeWidth="1"
-            strokeOpacity="0.2"
-            strokeDasharray="5,5"
-            style={{ strokeDashoffset: dashOffset }}
-            filter="url(#glow)"
-          />
-          
-          <motion.line
-            x1="30%" y1="60%"
-            x2="70%" y2="70%"
-            stroke="hsl(var(--accent))"
-            strokeWidth="1"
-            strokeOpacity="0.2"
-            strokeDasharray="5,5"
-            style={{ strokeDashoffset: dashOffset }}
-            filter="url(#glow)"
-          />
-          
-          <motion.line
-            x1="15%" y1="25%"
-            x2="30%" y2="60%"
-            stroke="hsl(var(--primary))"
-            strokeWidth="1"
-            strokeOpacity="0.15"
-            strokeDasharray="5,5"
-            style={{ strokeDashoffset: dashOffset }}
-            filter="url(#glow)"
-          />
-        </motion.svg>
-
-        {/* Shooting Stars */}
-        {[...Array(5)].map((_, i) => (
-          <motion.div
-            key={`shooting-star-${i}`}
-            className="absolute pointer-events-none"
-            initial={{
-              top: `${Math.random() * 40}%`,
-              left: i % 2 === 0 ? "-5%" : "105%",
-              opacity: 0,
-            }}
-            animate={{
-              top: `${Math.random() * 60 + 40}%`,
-              left: i % 2 === 0 ? "105%" : "-5%",
-              opacity: [0, 1, 1, 0],
-            }}
-            transition={{
-              duration: 1.5 + Math.random() * 0.5,
-              delay: i * 8 + Math.random() * 3,
-              repeat: Infinity,
-              repeatDelay: 35 + Math.random() * 10,
-              ease: "easeInOut",
-            }}
-          >
-            <div className="relative">
-              {/* Star head */}
-              <div className="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_10px_2px_hsl(var(--primary))]" />
-              {/* Trail */}
-              <motion.div
-                className="absolute top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-primary/80 via-primary/40 to-transparent"
-                style={{
-                  width: "60px",
-                  right: i % 2 === 0 ? "100%" : "auto",
-                  left: i % 2 === 0 ? "auto" : "100%",
-                  transformOrigin: i % 2 === 0 ? "right" : "left",
-                }}
-                animate={{
-                  scaleX: [0, 1, 1, 0],
-                }}
-                transition={{
-                  duration: 1.5 + Math.random() * 0.5,
-                  delay: i * 8 + Math.random() * 3,
-                  repeat: Infinity,
-                  repeatDelay: 35 + Math.random() * 10,
-                  ease: "easeInOut",
-                }}
-              />
+    <div className="relative">
+      {/* ============ HERO ============ */}
+      <section ref={heroRef} className="relative pt-32 pb-24 px-6 min-h-[100vh]">
+        <motion.div style={{ opacity: heroOpacity }} className="container mx-auto max-w-7xl relative">
+          {/* Editorial header row */}
+          <div className="flex justify-between items-baseline mb-16 border-b border-foreground/20 pb-4">
+            <div className="text-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+              Vol. 01 · The Microgravity Issue
             </div>
-          </motion.div>
-        ))}
+            <div className="text-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground hidden md:block">
+              400 km ↑ · 10⁻⁶ g · 2026
+            </div>
+          </div>
 
-        <div className="container mx-auto max-w-6xl relative z-10">
-          <motion.div 
-            className="text-center space-y-8"
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
-            <motion.div 
-              variants={staggerItem}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4"
-            >
-              <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-primary">Microgravity Bioprinting Platform</span>
-            </motion.div>
-
-            <motion.h1 
-              variants={staggerItem}
-              className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.1]"
-            >
-              Space as a Biological
-              <br />
-              <span className="text-gradient">Factory</span>
-            </motion.h1>
-
-            <motion.p 
-              variants={staggerItem}
-              className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
-            >
-              Advanced platform combining microgravity physics, 3D bioprinting, and AI knowledge for deep space medical capability
-            </motion.p>
-
-            <motion.div 
-              variants={staggerItem}
-              className="flex flex-wrap gap-4 justify-center pt-4"
-            >
-              <Link to="/calculator">
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button size="lg" className="gap-2 shadow-lg">
-                    <Calculator className="h-5 w-5" />
-                    Calculator
-                  </Button>
-                </motion.div>
-              </Link>
-              <Link to="/physics">
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button size="lg" variant="outline" className="gap-2">
-                    <Beaker className="h-5 w-5" />
-                    Physics
-                  </Button>
-                </motion.div>
-              </Link>
-              <Link to="/ai-assistant">
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button size="lg" variant="outline" className="gap-2">
-                    <Brain className="h-5 w-5" />
-                    AI Assistant
-                  </Button>
-                </motion.div>
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 px-4 relative">
-        <div className="container mx-auto max-w-6xl">
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-          >
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.02, y: -4 }} whileTap={{ scale: 0.98 }}>
-              <Card className="p-8 text-center card-elevated group cursor-default">
-                <div className="text-5xl font-semibold text-gradient mb-3">68%</div>
-                <div className="text-sm text-muted-foreground">Mission medical emergency risk</div>
-              </Card>
-            </motion.div>
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.02, y: -4 }} whileTap={{ scale: 0.98 }}>
-              <Card className="p-8 text-center card-elevated group cursor-default">
-                <div className="text-5xl font-semibold text-gradient-nebula mb-3">10⁻⁶g</div>
-                <div className="text-sm text-muted-foreground">Microgravity on ISS</div>
-              </Card>
-            </motion.div>
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.02, y: -4 }} whileTap={{ scale: 0.98 }}>
-              <Card className="p-8 text-center card-elevated group cursor-default">
-                <div className="text-5xl font-semibold text-gradient mb-3">+35%</div>
-                <div className="text-sm text-muted-foreground">Cell viability improvement</div>
-              </Card>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* The Paradox */}
-      <section className="py-16 px-4 relative">
-        <div className="container mx-auto max-w-4xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeInScale}
-          >
-            <Card className="p-12 card-glow relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10" />
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-[80px] -z-10" />
-              <motion.h2 
-                className="text-3xl font-semibold mb-6"
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2, duration: 0.5 }}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left copy */}
+            <div className="lg:col-span-7 relative z-10">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="eyebrow mb-6"
               >
-                The Paradox of Microgravity
-              </motion.h2>
-              <div className="space-y-4 text-muted-foreground">
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3, duration: 0.5 }}
-                >
-                  <span className="font-semibold text-foreground">On Earth:</span> Gravity crushes precision bioprinting.
-                  Cells sediment, structures collapse, vascularization fails under 9.8 m/s².
-                </motion.p>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                >
-                  <span className="font-semibold text-foreground">In Space:</span> Surface tension dominates.
-                  Bond number drops below 1, enabling impossible geometries and superior tissue architectures.
-                </motion.p>
-                <motion.p 
-                  className="text-lg font-medium text-foreground pt-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
-                >
-                  Space flips the rules of physics. What's impossible on Earth becomes routine 400 km above it.
-                </motion.p>
+                § 01 — A Biological Factory
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                className="font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.92] tracking-[-0.04em]"
+              >
+                Space, <em className="text-primary not-italic font-normal">printed</em>
+                <br />
+                as tissue.
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground"
+              >
+                A precision platform for microgravity bioprinting. Where gravity
+                stops crushing scaffolds and surface tension begins to build
+                organs — impossible geometries, routine.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.35 }}
+                className="mt-10 flex flex-wrap items-center gap-4"
+              >
+                <Link to="/calculator">
+                  <Button
+                    size="lg"
+                    className="h-12 px-6 rounded-none bg-foreground text-background hover:bg-primary gap-3 text-mono text-[11px] uppercase tracking-[0.18em]"
+                  >
+                    Enter the Calculator
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+                <Link to="/physics" className="story-link text-mono text-[11px] uppercase tracking-[0.18em]">
+                  Read the physics →
+                </Link>
+              </motion.div>
+
+              {/* Runing stats */}
+              <div className="mt-16 grid grid-cols-3 gap-6 max-w-lg">
+                {[
+                  { k: "68%", v: "mission medical risk" },
+                  { k: "10⁻⁶g", v: "microgravity on ISS" },
+                  { k: "+35%", v: "cell viability" },
+                ].map((s) => (
+                  <div key={s.k} className="border-t border-foreground/20 pt-3">
+                    <div className="font-display text-3xl md:text-4xl leading-none">{s.k}</div>
+                    <div className="mt-2 text-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground leading-tight">
+                      {s.v}
+                    </div>
+                  </div>
+                ))}
               </div>
-            </Card>
-          </motion.div>
-        </div>
-      </section>
+            </div>
 
-      {/* Features Grid */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto max-w-6xl">
-          <motion.div 
-            className="text-center mb-12"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={fadeInUp}
-          >
-            <h2 className="text-3xl font-semibold mb-4">Platform Capabilities</h2>
-            <p className="text-muted-foreground">
-              Comprehensive tools for microgravity bioprinting research
-            </p>
-          </motion.div>
-
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={staggerContainer}
-          >
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
-              <Link to="/physics" className="group block h-full">
-                <Card className="p-6 card-elevated h-full relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[60px] -z-10" />
-                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
-                    <Beaker className="h-10 w-10 text-primary mb-4" />
-                  </motion.div>
-                  <h3 className="font-semibold text-lg mb-2">Microgravity Physics</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Bond, Capillary, Weber numbers. Earth vs Space comparisons.
-                  </p>
-                </Card>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
-              <Link to="/calculator" className="group block h-full">
-                <Card className="p-6 card-elevated h-full relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full blur-[60px] -z-10" />
-                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
-                    <Calculator className="h-10 w-10 text-secondary mb-4" />
-                  </motion.div>
-                  <h3 className="font-semibold text-lg mb-2">Bioprinting Calculator</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Interactive protocol generator with stability analysis.
-                  </p>
-                </Card>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
-              <Link to="/ai-assistant" className="group block h-full">
-                <Card className="p-6 card-elevated h-full relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-[60px] -z-10" />
-                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
-                    <Brain className="h-10 w-10 text-accent mb-4" />
-                  </motion.div>
-                  <h3 className="font-semibold text-lg mb-2">AI Assistant</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chat with AI powered by research knowledge base.
-                  </p>
-                </Card>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
-              <Link to="/technology" className="group block h-full">
-                <Card className="p-6 card-elevated h-full relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-mission/5 rounded-full blur-[60px] -z-10" />
-                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
-                    <Zap className="h-10 w-10 text-mission mb-4" />
-                  </motion.div>
-                  <h3 className="font-semibold text-lg mb-2">Technology Stack</h3>
-                  <p className="text-sm text-muted-foreground">
-                    μSTE, FRESH, EWOD, ISS BFF experiments.
-                  </p>
-                </Card>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
-              <Link to="/safety" className="group block h-full">
-                <Card className="p-6 card-elevated h-full relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-nebula/5 rounded-full blur-[60px] -z-10" />
-                  <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ duration: 0.3 }}>
-                    <Shield className="h-10 w-10 text-nebula mb-4" />
-                  </motion.div>
-                  <h3 className="font-semibold text-lg mb-2">Safety & Standards</h3>
-                  <p className="text-sm text-muted-foreground">
-                    ISO 13485, FDA guidelines, NASA HRP requirements.
-                  </p>
-                </Card>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={{ scale: 1.03, y: -6 }} whileTap={{ scale: 0.98 }}>
-              <Card className="p-6 card-glow h-full relative overflow-hidden group cursor-default">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[60px] -z-10" />
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
+            {/* Right — Exploded bioprinter diagram */}
+            <div className="lg:col-span-5 relative h-[560px] lg:h-[680px]">
+              <motion.div style={{ rotate: rot }} className="absolute inset-0 flex items-center justify-center">
+                {/* Center axis line */}
+                <div className="absolute left-1/2 top-8 bottom-8 w-px bg-foreground/15" />
+                <div className="absolute left-1/2 top-8 -translate-x-1/2 text-mono text-[10px] tracking-[0.22em] text-muted-foreground uppercase rotate-90 origin-left">
+                  Fig. A — Exploded view
                 </div>
-                <h3 className="font-semibold text-lg mb-2">Mission Ready</h3>
-                <p className="text-sm text-muted-foreground">
-                  Built on proven ISS experiments and NASA research.
-                </p>
-              </Card>
-            </motion.div>
-          </motion.div>
+
+                {/* Layer 1 — nozzle tip */}
+                <motion.div style={{ y: y1 }} className="absolute top-[6%] flex items-center gap-4">
+                  <span className="text-mono text-[10px] uppercase tracking-widest text-primary">01 Nozzle</span>
+                  <div className="w-20 h-4 bg-foreground rounded-[1px]" />
+                  <div className="w-10 h-px bg-foreground/40" />
+                </motion.div>
+
+                {/* Layer 2 — extruder head */}
+                <motion.div style={{ y: y2 }} className="absolute top-[22%] flex items-center gap-4">
+                  <div className="w-10 h-px bg-foreground/40" />
+                  <div className="w-32 h-8 border border-foreground bg-background rounded-sm" />
+                  <span className="text-mono text-[10px] uppercase tracking-widest text-muted-foreground">02 Extruder</span>
+                </motion.div>
+
+                {/* Layer 3 — bioink cartridge */}
+                <motion.div style={{ y: y3 }} className="absolute top-[38%] flex items-center gap-4">
+                  <span className="text-mono text-[10px] uppercase tracking-widest text-muted-foreground">03 Bioink</span>
+                  <div className="w-40 h-6 bg-primary/90 rounded-sm shadow-[0_10px_30px_hsl(18_88%_40%_/_0.35)]" />
+                  <div className="w-10 h-px bg-foreground/40" />
+                </motion.div>
+
+                {/* Layer 4 — print chamber */}
+                <motion.div style={{ y: y4 }} className="absolute top-[52%] flex items-center gap-4">
+                  <div className="w-10 h-px bg-foreground/40" />
+                  <div className="w-56 h-14 border-2 border-foreground bg-background/60 backdrop-blur-sm rounded-sm relative overflow-hidden">
+                    <div className="absolute inset-x-3 top-1/2 -translate-y-1/2 h-6 border border-dashed border-primary/60" />
+                  </div>
+                  <span className="text-mono text-[10px] uppercase tracking-widest text-muted-foreground">04 Chamber</span>
+                </motion.div>
+
+                {/* Layer 5 — scaffold matrix */}
+                <motion.div style={{ y: y5 }} className="absolute top-[70%] flex items-center gap-4">
+                  <span className="text-mono text-[10px] uppercase tracking-widest text-muted-foreground">05 Scaffold</span>
+                  <div className="grid grid-cols-6 gap-[3px] p-1 border border-foreground/60">
+                    {Array.from({ length: 24 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className="w-3 h-3 bg-foreground/80"
+                        style={{ opacity: 0.35 + ((i * 37) % 65) / 100 }}
+                      />
+                    ))}
+                  </div>
+                  <div className="w-10 h-px bg-foreground/40" />
+                </motion.div>
+
+                {/* Layer 6 — base plate */}
+                <motion.div style={{ y: y6 }} className="absolute top-[88%] flex items-center gap-4">
+                  <div className="w-10 h-px bg-foreground/40" />
+                  <div className="w-64 h-3 bg-foreground" />
+                  <span className="text-mono text-[10px] uppercase tracking-widest text-primary">06 Base</span>
+                </motion.div>
+              </motion.div>
+
+              {/* Corner annotation */}
+              <div className="absolute bottom-0 right-0 text-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                scroll ↓ to disassemble
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ============ TRUSTED MARQUEE ============ */}
+      <section className="border-y border-foreground/20 py-6 overflow-hidden bg-foreground/[0.03]">
+        <div className="flex items-center gap-16 whitespace-nowrap animate-marquee">
+          {[...partners, ...partners, ...partners].map((p, i) => (
+            <div key={i} className="flex items-center gap-16 text-mono text-sm uppercase tracking-[0.24em] text-muted-foreground">
+              <span>{p}</span>
+              <span className="text-primary">✦</span>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 px-4">
-        <motion.div 
-          className="container mx-auto max-w-2xl text-center"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={fadeInUp}
-        >
-          <h2 className="text-3xl font-semibold mb-4">Ready to Explore?</h2>
-          <p className="text-muted-foreground mb-8">
-            Start calculating, exploring physics, or chat with our AI assistant
+      {/* ============ THE PARADOX (editorial spread) ============ */}
+      <section className="py-32 px-6">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-4">
+              <div className="eyebrow mb-4">§ 02 — Thesis</div>
+              <h2 className="font-display text-5xl lg:text-6xl leading-[0.95] tracking-tight">
+                The paradox of <em className="text-primary not-italic">weightlessness.</em>
+              </h2>
+            </div>
+            <div className="lg:col-span-7 lg:col-start-6 space-y-8 text-lg leading-relaxed text-muted-foreground">
+              <div className="flex gap-6">
+                <span className="text-mono text-[11px] uppercase tracking-[0.2em] text-foreground/50 pt-2 shrink-0">
+                  On Earth
+                </span>
+                <p>
+                  Gravity crushes precision bioprinting. Cells sediment, structures
+                  collapse, vascularisation fails under 9.8&nbsp;m/s².
+                </p>
+              </div>
+              <div className="flex gap-6">
+                <span className="text-mono text-[11px] uppercase tracking-[0.2em] text-primary pt-2 shrink-0">
+                  In Space
+                </span>
+                <p>
+                  Surface tension dominates. Bond number drops below 1, enabling
+                  impossible geometries and superior tissue architectures.
+                </p>
+              </div>
+              <p className="font-display text-3xl leading-tight text-foreground pt-4 border-t border-foreground/15">
+                What's impossible on Earth becomes routine 400 km above it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ CAPABILITIES GRID ============ */}
+      <section className="py-24 px-6">
+        <div className="container mx-auto max-w-7xl">
+          <div className="flex justify-between items-end mb-12 border-b border-foreground/20 pb-6">
+            <div>
+              <div className="eyebrow mb-3">§ 03 — Capabilities</div>
+              <h2 className="font-display text-5xl lg:text-6xl tracking-tight">The instruments.</h2>
+            </div>
+            <div className="text-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground hidden md:block">
+              05 modules
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-foreground/15">
+            {[
+              { to: "/physics", num: "01", icon: Beaker, title: "Microgravity Physics", desc: "Bond, Capillary, Weber numbers. Earth vs Space comparisons." },
+              { to: "/calculator", num: "02", icon: Calculator, title: "Bioprinting Calculator", desc: "Interactive protocol generator with stability analysis." },
+              { to: "/ai-assistant", num: "03", icon: Brain, title: "AI Assistant", desc: "Chat powered by a curated research knowledge base." },
+              { to: "/technology", num: "04", icon: Zap, title: "Technology Stack", desc: "μSTE, FRESH, EWOD, and ISS BFF experiments." },
+              { to: "/physics", num: "05", icon: Shield, title: "Mission Ready", desc: "Built on proven ISS experiments and NASA HRP research." },
+            ].map((c, i) => (
+              <motion.div
+                key={c.num}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Link
+                  to={c.to}
+                  className="group block bg-background hover:bg-card p-8 h-full transition-colors duration-300 relative"
+                >
+                  <div className="flex justify-between items-start mb-16">
+                    <span className="text-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                      / {c.num}
+                    </span>
+                    <c.icon className="h-5 w-5 text-foreground group-hover:text-primary transition-colors" strokeWidth={1.25} />
+                  </div>
+                  <h3 className="font-display text-2xl leading-tight tracking-tight mb-3 group-hover:text-primary transition-colors">
+                    {c.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[28ch]">
+                    {c.desc}
+                  </p>
+                  <ArrowUpRight className="absolute bottom-6 right-6 h-4 w-4 text-foreground/40 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                </Link>
+              </motion.div>
+            ))}
+            {/* Filler cell to align grid */}
+            <div className="hidden lg:block bg-background" />
+          </div>
+        </div>
+      </section>
+
+      {/* ============ CTA ============ */}
+      <section className="py-32 px-6">
+        <div className="container mx-auto max-w-4xl text-center">
+          <div className="eyebrow mb-6">§ 04 — Begin</div>
+          <h2 className="font-display text-6xl md:text-8xl leading-[0.95] tracking-tight">
+            Print an organ. <br />
+            <em className="text-primary not-italic">In orbit.</em>
+          </h2>
+          <p className="mt-8 text-lg text-muted-foreground max-w-lg mx-auto">
+            Start with a calculation, or talk to the assistant.
           </p>
-          <motion.div 
-            className="flex gap-4 justify-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-          >
+          <div className="mt-12 flex flex-wrap gap-4 justify-center">
             <Link to="/calculator">
-              <Button size="lg" className="gap-2">
-                <Calculator className="h-5 w-5" />
-                Start Calculating
+              <Button
+                size="lg"
+                className="h-12 px-6 rounded-none bg-foreground text-background hover:bg-primary gap-3 text-mono text-[11px] uppercase tracking-[0.18em]"
+              >
+                <Calculator className="h-4 w-4" /> Start Calculating
               </Button>
             </Link>
             <Link to="/ai-assistant">
-              <Button size="lg" variant="outline" className="gap-2">
-                <Brain className="h-5 w-5" />
-                Ask AI
+              <Button
+                variant="outline"
+                size="lg"
+                className="h-12 px-6 rounded-none border-foreground/40 gap-3 text-mono text-[11px] uppercase tracking-[0.18em]"
+              >
+                <Brain className="h-4 w-4" /> Ask the Assistant
               </Button>
             </Link>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </section>
     </div>
   );

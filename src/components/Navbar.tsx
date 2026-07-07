@@ -1,92 +1,114 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Rocket, Menu, X, LogIn, LogOut, User } from "lucide-react";
-import { useState } from "react";
+import { Menu, X, LogIn, LogOut } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 export const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { user, signOut, loading } = useAuth();
   const { toast } = useToast();
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const navItems = [
-    { path: "/", label: "Home" },
-    { path: "/physics", label: "Physics" },
-    { path: "/calculator", label: "Calculator" },
-    { path: "/ai-assistant", label: "AI Assistant" },
-    { path: "/technology", label: "Technology" },
+    { path: "/", label: "Overview", num: "01" },
+    { path: "/physics", label: "Physics", num: "02" },
+    { path: "/calculator", label: "Calculator", num: "03" },
+    { path: "/ai-assistant", label: "Assistant", num: "04" },
+    { path: "/technology", label: "Technology", num: "05" },
   ];
 
   const isActive = (path: string) => location.pathname === path;
 
   const handleSignOut = async () => {
     await signOut();
-    toast({
-      title: "Signed out",
-      description: "You have been signed out successfully.",
-    });
+    toast({ title: "Signed out", description: "You have been signed out successfully." });
     navigate("/");
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-background/60 backdrop-blur-xl border-b border-primary/20 shadow-lg">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/15 transition-colors">
-              <Rocket className="h-5 w-5 text-primary" />
-            </div>
-            <span className="font-semibold text-lg">BioSpaceMed AI</span>
+    <nav
+      className={cn(
+        "fixed top-0 w-full z-50 transition-all duration-300",
+        scrolled
+          ? "bg-background/85 backdrop-blur-xl border-b border-border/60"
+          : "bg-transparent border-b border-transparent"
+      )}
+    >
+      <div className="container mx-auto px-6">
+        <div className="flex items-center justify-between h-14">
+          {/* Wordmark */}
+          <Link to="/" className="flex items-baseline gap-2 group">
+            <span className="font-display text-xl tracking-tight leading-none">
+              BioSpace<span className="text-primary italic">med</span>
+            </span>
+            <span className="text-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground hidden sm:inline">
+              / est. 2026
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          {/* Desktop nav */}
+          <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                  isActive(item.path)
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                }`}
+                className="group flex items-baseline gap-1.5 text-sm"
               >
-                {item.label}
+                <span className="text-mono text-[10px] text-muted-foreground/70">
+                  {item.num}
+                </span>
+                <span
+                  className={cn(
+                    "story-link transition-colors",
+                    isActive(item.path)
+                      ? "text-primary"
+                      : "text-foreground/80 hover:text-foreground"
+                  )}
+                >
+                  {item.label}
+                </span>
               </Link>
             ))}
-            
-            {/* Auth Button */}
-            {!loading && (
-              user ? (
-                <div className="flex items-center gap-2 ml-2">
-                  <span className="text-xs text-muted-foreground hidden lg:block">
-                    {user.email}
-                  </span>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleSignOut}
-                    className="gap-2"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span className="hidden lg:inline">Sign Out</span>
-                  </Button>
-                </div>
-              ) : (
-                <Link to="/auth" className="ml-2">
-                  <Button variant="default" size="sm" className="gap-2">
-                    <LogIn className="h-4 w-4" />
-                    Sign In
-                  </Button>
-                </Link>
-              )
-            )}
           </div>
 
-          {/* Mobile Menu Button */}
+          <div className="hidden md:flex items-center gap-3">
+            {!loading &&
+              (user ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleSignOut}
+                  className="gap-2 h-9 text-mono text-[11px] uppercase tracking-widest"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Sign out
+                </Button>
+              ) : (
+                <Link to="/auth">
+                  <Button
+                    size="sm"
+                    className="h-9 rounded-none gap-2 text-mono text-[11px] uppercase tracking-widest bg-foreground text-background hover:bg-primary"
+                  >
+                    <LogIn className="h-3.5 w-3.5" />
+                    Enter
+                  </Button>
+                </Link>
+              ))}
+          </div>
+
+          {/* Mobile toggle */}
           <Button
             variant="ghost"
             size="icon"
@@ -97,57 +119,45 @@ export const Navbar = () => {
           </Button>
         </div>
 
-        {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-1 border-t border-border">
+          <div className="md:hidden py-6 space-y-1 border-t border-border animate-fade-in">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block px-4 py-2 rounded-md transition-colors ${
-                  isActive(item.path)
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                }`}
+                className={cn(
+                  "flex items-baseline gap-3 px-2 py-3 border-b border-border/50",
+                  isActive(item.path) ? "text-primary" : "text-foreground"
+                )}
               >
-                {item.label}
+                <span className="text-mono text-[10px] text-muted-foreground">
+                  {item.num}
+                </span>
+                <span className="font-display text-2xl">{item.label}</span>
               </Link>
             ))}
-            
-            {/* Mobile Auth */}
             {!loading && (
-              user ? (
-                <div className="px-4 pt-2 space-y-2 border-t border-border mt-2">
-                  <p className="text-xs text-muted-foreground flex items-center gap-2">
-                    <User className="h-3 w-3" />
-                    {user.email}
-                  </p>
+              <div className="pt-4">
+                {user ? (
                   <Button
                     variant="outline"
-                    size="sm"
                     onClick={() => {
                       handleSignOut();
                       setMobileMenuOpen(false);
                     }}
-                    className="w-full gap-2"
+                    className="w-full gap-2 rounded-none"
                   >
-                    <LogOut className="h-4 w-4" />
-                    Sign Out
+                    <LogOut className="h-4 w-4" /> Sign out
                   </Button>
-                </div>
-              ) : (
-                <Link 
-                  to="/auth" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-4 pt-2 border-t border-border mt-2"
-                >
-                  <Button variant="default" size="sm" className="w-full gap-2">
-                    <LogIn className="h-4 w-4" />
-                    Sign In
-                  </Button>
-                </Link>
-              )
+                ) : (
+                  <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
+                    <Button className="w-full gap-2 rounded-none bg-foreground text-background">
+                      <LogIn className="h-4 w-4" /> Enter
+                    </Button>
+                  </Link>
+                )}
+              </div>
             )}
           </div>
         )}
