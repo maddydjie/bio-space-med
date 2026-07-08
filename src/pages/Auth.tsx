@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { z } from "zod";
@@ -25,6 +25,17 @@ const Auth = () => {
   const { signIn, signUp, user, loading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  const stars = useMemo(
+    () =>
+      [...Array(50)].map(() => ({
+        left: `${Math.random() * 100}%`,
+        top: `${Math.random() * 100}%`,
+        animationDelay: `${Math.random() * 3}s`,
+        opacity: Math.random() * 0.7 + 0.3,
+      })),
+    [],
+  );
 
   // Redirect authenticated users
   useEffect(() => {
@@ -86,7 +97,8 @@ const Auth = () => {
           navigate("/");
         }
       } else {
-        const { error } = await signUp(email, password);
+        const result = await signUp(email, password);
+        const { error } = result;
         if (error) {
           if (error.message.includes("User already registered")) {
             toast({
@@ -101,6 +113,14 @@ const Auth = () => {
               variant: "destructive",
             });
           }
+        } else if (result.needsConfirmation) {
+          toast({
+            title: "Check your email",
+            description: "We sent you a confirmation link. Confirm it, then sign in.",
+          });
+          setIsLogin(true);
+          setPassword("");
+          setConfirmPassword("");
         } else {
           toast({
             title: "Account Created!",
@@ -134,15 +154,15 @@ const Auth = () => {
       {/* Space Background */}
       <div className="fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-primary/5" />
-        {[...Array(50)].map((_, i) => (
+        {stars.map((star, i) => (
           <div
             key={i}
             className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-              opacity: Math.random() * 0.7 + 0.3,
+              left: star.left,
+              top: star.top,
+              animationDelay: star.animationDelay,
+              opacity: star.opacity,
             }}
           />
         ))}
