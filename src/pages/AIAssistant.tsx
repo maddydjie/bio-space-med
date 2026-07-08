@@ -6,6 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Brain, Send, User, Bot, Loader2, Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { exportChatPdf } from "@/lib/pdf";
 import { motion } from "framer-motion";
 import { fadeInUp, fadeInScale, buttonHover, buttonTap } from "@/lib/animations";
 
@@ -40,20 +41,20 @@ export default function AIAssistant() {
     setIsLoading(true);
 
     try {
-      // Get the authenticated user's session token
+      // Use the signed-in token when available, else the public anon key so
+      // anonymous visitors can also chat.
       const { data: { session } } = await supabase.auth.getSession();
-      
-      if (!session?.access_token) {
-        throw new Error("Please sign in to use the AI assistant.");
-      }
+      const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+      const token = session?.access_token ?? anonKey;
 
       const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
-      
+
       const response = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
+          apikey: anonKey,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           messages: [...messages, userMessage].map((m) => ({
@@ -142,28 +143,12 @@ export default function AIAssistant() {
     }
   };
 
-  const exportChat = async () => {
-    if (!sessionId) return;
-
+  const exportChat = () => {
+    const transcript = messages.filter((m) => m.content.trim() !== "");
+    if (transcript.length === 0) return;
     try {
-      const { data, error } = await supabase.functions.invoke("generate-pdf", {
-        body: { sessionId, type: "chat" },
-      });
-
-      if (error) throw error;
-
-      const blob = new Blob([data], { type: "text/plain" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `chat-transcript-${Date.now()}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
-
-      toast({
-        title: "Export Complete",
-        description: "Chat transcript downloaded.",
-      });
+      exportChatPdf(transcript);
+      toast({ title: "Export Complete", description: "Chat transcript PDF ready — save it from the print dialog." });
     } catch (error) {
       console.error("Export error:", error);
       toast({
@@ -204,7 +189,7 @@ export default function AIAssistant() {
                 <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
                 <span className="text-sm font-medium">AI Assistant Active</span>
               </div>
-              {sessionId && (
+              {messages.length > 1 && (
                 <motion.div whileHover={buttonHover} whileTap={buttonTap}>
                   <Button onClick={exportChat} size="sm" variant="outline">
                     <Download className="h-4 w-4 mr-2" />
@@ -271,7 +256,7 @@ export default function AIAssistant() {
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  onKeyPress={(e) => e.key === "Enter" && !isLoading && handleSend()}
+                  onKeyDown={(e) => e.key === "Enter" && !isLoading && handleSend()}
                   placeholder="Ask about microgravity bioprinting..."
                   disabled={isLoading}
                   className="transition-all focus:ring-2 focus:ring-primary/50"
