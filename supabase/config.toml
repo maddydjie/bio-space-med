@@ -1,10 +1,4 @@
 project_id = "ykeoqlfvvvxkmbxzuyhs"
 
-[functions.calculate]
-verify_jwt = true
-
 [functions.chat]
-verify_jwt = true
-
-[functions.generate-pdf]
 verify_jwt = true
