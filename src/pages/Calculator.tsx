@@ -6,25 +6,22 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calculator as CalcIcon, Download, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { fadeInUp, fadeInScale, staggerContainer, staggerItem, buttonHover, buttonTap } from "@/lib/animations";
-
-interface CalculationResults {
-  bondNumber: number;
-  capillaryNumber: number;
-  weberNumber: number;
-  printSpeed: number;
-  extrusionPressure: number;
-  cellViability: number;
-  flowRegime: string;
-  stability: string;
-  calculationId?: string;
-}
+import {
+  computeProtocol,
+  TISSUE_PRESETS,
+  type TissueType,
+  type CalculationResults,
+} from "@/lib/bioprinting";
+import { exportCalculationPdf } from "@/lib/pdf";
 
 export default function Calculator() {
   const { toast } = useToast();
-  const [tissueType, setTissueType] = useState("liver");
+  const { user } = useAuth();
+  const [tissueType, setTissueType] = useState<TissueType>("liver");
   const [viscosity, setViscosity] = useState("0.1");
   const [printSize, setPrintSize] = useState("10");
   const [nozzleDiameter, setNozzleDiameter] = useState("200");
@@ -33,26 +30,68 @@ export default function Calculator() {
   const [results, setResults] = useState<CalculationResults | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
+  const handleTissueChange = (value: string) => {
+    const tissue = value as TissueType;
+    setTissueType(tissue);
+    const preset = TISSUE_PRESETS[tissue];
+    setViscosity(String(preset.defaultViscosity));
+    setNozzleDiameter(String(preset.defaultNozzle));
+  };
+
+  const parseInputs = () => {
+    const nums = {
+      viscosity: parseFloat(viscosity),
+      printSize: parseFloat(printSize),
+      nozzleDiameter: parseFloat(nozzleDiameter),
+      temperature: parseFloat(temperature),
+      gravity: parseFloat(gravity),
+    };
+    const invalid = Object.values(nums).some((n) => !Number.isFinite(n) || n <= 0);
+    return { nums, invalid };
+  };
+
   const calculateProtocol = async () => {
+    const { nums, invalid } = parseInputs();
+    if (invalid) {
+      toast({
+        title: "Invalid input",
+        description: "All parameters must be positive numbers.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsCalculating(true);
     try {
-      const { data, error } = await supabase.functions.invoke("calculate", {
-        body: {
-          tissueType,
-          viscosity,
-          printSize,
-          nozzleDiameter,
-          temperature,
-          gravity,
-        },
-      });
+      const computed = computeProtocol({ tissueType, ...nums });
+      setResults(computed);
 
-      if (error) throw error;
+      // Optional persistence for signed-in users (RLS enforces ownership).
+      if (user) {
+        const { error } = await supabase.from("calculations").insert({
+          user_id: user.id,
+          tissue_type: tissueType,
+          viscosity: nums.viscosity,
+          print_size: nums.printSize,
+          nozzle_diameter: nums.nozzleDiameter,
+          temperature: nums.temperature,
+          microgravity: nums.gravity,
+          bond_number: computed.bondNumber,
+          capillary_number: computed.capillaryNumber,
+          weber_number: computed.weberNumber,
+          print_speed: computed.printSpeed,
+          extrusion_pressure: computed.extrusionPressure,
+          cell_viability: computed.cellViability,
+          flow_regime: computed.flowRegime,
+        });
+        if (error) console.error("Failed to save calculation:", error);
+      }
 
-      setResults(data);
       toast({
         title: "Calculation Complete",
-        description: "Bioprinting protocol generated successfully.",
+        description: user
+          ? "Protocol generated and saved to your history."
+          : "Protocol generated. Sign in to save your history.",
       });
     } catch (error) {
       console.error("Calculation error:", error);
@@ -67,37 +106,19 @@ export default function Calculator() {
   };
 
   const resetForm = () => {
-    setTissueType("liver");
-    setViscosity("0.1");
+    handleTissueChange("liver");
     setPrintSize("10");
-    setNozzleDiameter("200");
     setTemperature("37");
     setGravity("0.000001");
     setResults(null);
   };
 
-  const exportProtocol = async () => {
-    if (!results?.calculationId) return;
-
+  const exportProtocol = () => {
+    if (!results) return;
     try {
-      const { data, error } = await supabase.functions.invoke("generate-pdf", {
-        body: { calculationId: results.calculationId, type: "calculation" },
-      });
-
-      if (error) throw error;
-
-      const blob = new Blob([data], { type: "text/plain" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `bioprinting-protocol-${Date.now()}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
-
-      toast({
-        title: "Export Complete",
-        description: "Protocol downloaded successfully.",
-      });
+      const { nums } = parseInputs();
+      exportCalculationPdf({ tissueType, ...nums }, results);
+      toast({ title: "Export Complete", description: "Protocol PDF ready — save it from the print dialog." });
     } catch (error) {
       console.error("Export error:", error);
       toast({
@@ -151,7 +172,7 @@ export default function Calculator() {
               >
                 <motion.div variants={staggerItem}>
                   <Label htmlFor="tissue">Tissue Type</Label>
-                  <Select value={tissueType} onValueChange={setTissueType}>
+                  <Select value={tissueType} onValueChange={handleTissueChange}>
                     <SelectTrigger id="tissue">
                       <SelectValue />
                     </SelectTrigger>
