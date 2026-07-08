@@ -14,6 +14,7 @@ import {
   computeProtocol,
   TISSUE_PRESETS,
   type TissueType,
+  type BioprintingInputs,
   type CalculationResults,
 } from "@/lib/bioprinting";
 import { exportCalculationPdf } from "@/lib/pdf";
@@ -28,6 +29,7 @@ export default function Calculator() {
   const [temperature, setTemperature] = useState("37");
   const [gravity, setGravity] = useState("0.000001");
   const [results, setResults] = useState<CalculationResults | null>(null);
+  const [resultInputs, setResultInputs] = useState<BioprintingInputs | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
   const handleTissueChange = (value: string) => {
@@ -63,8 +65,10 @@ export default function Calculator() {
 
     setIsCalculating(true);
     try {
-      const computed = computeProtocol({ tissueType, ...nums });
+      const usedInputs: BioprintingInputs = { tissueType, ...nums };
+      const computed = computeProtocol(usedInputs);
       setResults(computed);
+      setResultInputs(usedInputs);
 
       // Optional persistence for signed-in users (RLS enforces ownership).
       if (user) {
@@ -111,13 +115,13 @@ export default function Calculator() {
     setTemperature("37");
     setGravity("0.000001");
     setResults(null);
+    setResultInputs(null);
   };
 
   const exportProtocol = () => {
-    if (!results) return;
+    if (!results || !resultInputs) return;
     try {
-      const { nums } = parseInputs();
-      exportCalculationPdf({ tissueType, ...nums }, results);
+      exportCalculationPdf(resultInputs, results);
       toast({ title: "Export Complete", description: "Protocol PDF ready — save it from the print dialog." });
     } catch (error) {
       console.error("Export error:", error);
