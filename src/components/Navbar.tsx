@@ -86,15 +86,26 @@ export const Navbar = () => {
           <div className="hidden md:flex items-center gap-3">
             {!loading &&
               (user ? (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleSignOut}
-                  className="gap-2 h-9 text-mono text-[11px] uppercase tracking-widest"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  Sign out
-                </Button>
+                <>
+                  <Link to="/history">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-9 text-mono text-[11px] uppercase tracking-widest"
+                    >
+                      History
+                    </Button>
+                  </Link>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleSignOut}
+                    className="gap-2 h-9 text-mono text-[11px] uppercase tracking-widest"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    Sign out
+                  </Button>
+                </>
               ) : (
                 <Link to="/auth">
                   <Button

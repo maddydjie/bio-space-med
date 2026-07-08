@@ -8,6 +8,7 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import SpaceLoader from "./components/SpaceLoader";
 import { AuthProvider } from "./hooks/useAuth";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 // Lazy load pages for better performance and to trigger loading states
 const Home = lazy(() => import("./pages/Home"));
@@ -16,6 +17,7 @@ const Calculator = lazy(() => import("./pages/Calculator"));
 const AIAssistant = lazy(() => import("./pages/AIAssistant"));
 const Technology = lazy(() => import("./pages/Technology"));
 const Auth = lazy(() => import("./pages/Auth"));
+const History = lazy(() => import("./pages/History"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -36,6 +38,14 @@ const App = () => (
               <Route path="/ai-assistant" element={<AIAssistant />} />
               <Route path="/technology" element={<Technology />} />
               <Route path="/auth" element={<Auth />} />
+              <Route
+                path="/history"
+                element={
+                  <ProtectedRoute>
+                    <History />
+                  </ProtectedRoute>
+                }
+              />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
