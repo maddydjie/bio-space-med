@@ -83,7 +83,7 @@ export default function Home() {
                 <Link to="/calculator">
                   <Button
                     size="lg"
-                    className="h-12 px-6 rounded-none bg-foreground text-background hover:bg-primary gap-3 text-mono text-[11px] uppercase tracking-[0.18em]"
+                    className="h-12 px-6 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 gap-3 text-mono text-[11px] uppercase tracking-[0.18em]"
                   >
                     Enter the Calculator
                     <ArrowUpRight className="h-4 w-4" />
