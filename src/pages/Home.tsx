@@ -112,47 +112,50 @@ export default function Home() {
             </div>
 
             {/* Right — Exploded bioprinter diagram */}
-            <div className="lg:col-span-5 relative h-[560px] lg:h-[680px]">
-              <motion.div style={{ rotate: rot }} className="absolute inset-0 flex items-center justify-center">
+            <div className="lg:col-span-5 relative h-[620px] lg:h-[720px] mt-24 lg:mt-0">
+              <motion.div style={{ rotate: rot }} className="absolute inset-0">
                 {/* Center axis line */}
                 <div className="absolute left-1/2 top-8 bottom-8 w-px bg-foreground/15" />
-                <div className="absolute left-1/2 top-8 -translate-x-1/2 text-mono text-[10px] tracking-[0.22em] text-muted-foreground uppercase rotate-90 origin-left">
+                <div
+                  className="absolute left-6 top-1/2 -translate-y-1/2 text-mono text-[10px] tracking-[0.22em] text-muted-foreground uppercase"
+                  style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+                >
                   Fig. A — Exploded view
                 </div>
 
                 {/* Layer 1 — nozzle tip */}
-                <motion.div style={{ y: y1 }} className="absolute top-[6%] flex items-center gap-4">
-                  <span className="text-mono text-[10px] uppercase tracking-widest text-primary">01 Nozzle</span>
+                <motion.div style={{ y: y1 }} className="absolute inset-x-0 top-[6%] flex items-center justify-center gap-4">
+                  <span className="w-24 text-right text-mono text-[10px] uppercase tracking-widest text-primary">01 Nozzle</span>
                   <div className="w-20 h-4 bg-foreground rounded-[1px]" />
                   <div className="w-10 h-px bg-foreground/40" />
                 </motion.div>
 
                 {/* Layer 2 — extruder head */}
-                <motion.div style={{ y: y2 }} className="absolute top-[22%] flex items-center gap-4">
+                <motion.div style={{ y: y2 }} className="absolute inset-x-0 top-[22%] flex items-center justify-center gap-4">
                   <div className="w-10 h-px bg-foreground/40" />
                   <div className="w-32 h-8 border border-foreground bg-background rounded-sm" />
-                  <span className="text-mono text-[10px] uppercase tracking-widest text-muted-foreground">02 Extruder</span>
+                  <span className="w-24 text-mono text-[10px] uppercase tracking-widest text-muted-foreground">02 Extruder</span>
                 </motion.div>
 
                 {/* Layer 3 — bioink cartridge */}
-                <motion.div style={{ y: y3 }} className="absolute top-[38%] flex items-center gap-4">
-                  <span className="text-mono text-[10px] uppercase tracking-widest text-muted-foreground">03 Bioink</span>
+                <motion.div style={{ y: y3 }} className="absolute inset-x-0 top-[38%] flex items-center justify-center gap-4">
+                  <span className="w-24 text-right text-mono text-[10px] uppercase tracking-widest text-muted-foreground">03 Bioink</span>
                   <div className="w-40 h-6 bg-primary/90 rounded-sm shadow-[0_10px_30px_hsl(18_88%_40%_/_0.35)]" />
                   <div className="w-10 h-px bg-foreground/40" />
                 </motion.div>
 
                 {/* Layer 4 — print chamber */}
-                <motion.div style={{ y: y4 }} className="absolute top-[52%] flex items-center gap-4">
+                <motion.div style={{ y: y4 }} className="absolute inset-x-0 top-[52%] flex items-center justify-center gap-4">
                   <div className="w-10 h-px bg-foreground/40" />
-                  <div className="w-56 h-14 border-2 border-foreground bg-background/60 backdrop-blur-sm rounded-sm relative overflow-hidden">
+                  <div className="w-52 h-14 border-2 border-foreground bg-background/60 backdrop-blur-sm rounded-sm relative overflow-hidden">
                     <div className="absolute inset-x-3 top-1/2 -translate-y-1/2 h-6 border border-dashed border-primary/60" />
                   </div>
-                  <span className="text-mono text-[10px] uppercase tracking-widest text-muted-foreground">04 Chamber</span>
+                  <span className="w-24 text-mono text-[10px] uppercase tracking-widest text-muted-foreground">04 Chamber</span>
                 </motion.div>
 
                 {/* Layer 5 — scaffold matrix */}
-                <motion.div style={{ y: y5 }} className="absolute top-[70%] flex items-center gap-4">
-                  <span className="text-mono text-[10px] uppercase tracking-widest text-muted-foreground">05 Scaffold</span>
+                <motion.div style={{ y: y5 }} className="absolute inset-x-0 top-[70%] flex items-center justify-center gap-4">
+                  <span className="w-24 text-right text-mono text-[10px] uppercase tracking-widest text-muted-foreground">05 Scaffold</span>
                   <div className="grid grid-cols-6 gap-[3px] p-1 border border-foreground/60">
                     {Array.from({ length: 24 }).map((_, i) => (
                       <div
@@ -166,15 +169,15 @@ export default function Home() {
                 </motion.div>
 
                 {/* Layer 6 — base plate */}
-                <motion.div style={{ y: y6 }} className="absolute top-[88%] flex items-center gap-4">
+                <motion.div style={{ y: y6 }} className="absolute inset-x-0 top-[88%] flex items-center justify-center gap-4">
                   <div className="w-10 h-px bg-foreground/40" />
-                  <div className="w-64 h-3 bg-foreground" />
-                  <span className="text-mono text-[10px] uppercase tracking-widest text-primary">06 Base</span>
+                  <div className="w-56 h-3 bg-foreground" />
+                  <span className="w-24 text-mono text-[10px] uppercase tracking-widest text-primary">06 Base</span>
                 </motion.div>
               </motion.div>
 
               {/* Corner annotation */}
-              <div className="absolute bottom-0 right-0 text-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <div className="absolute -bottom-8 right-0 text-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 scroll ↓ to disassemble
               </div>
             </div>
