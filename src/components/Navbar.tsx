@@ -99,7 +99,7 @@ export const Navbar = () => {
                 <Link to="/auth">
                   <Button
                     size="sm"
-                    className="h-9 rounded-none gap-2 text-mono text-[11px] uppercase tracking-widest bg-foreground text-background hover:bg-primary"
+                    className="h-9 rounded-none gap-2 text-mono text-[11px] uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary/90"
                   >
                     <LogIn className="h-3.5 w-3.5" />
                     Enter
